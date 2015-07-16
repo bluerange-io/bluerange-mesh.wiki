@@ -36,7 +36,8 @@ The algorithm uses a state machine that switches between DISCOVERY (advertise an
 Once a connection in the cluster breaks up, the smaller cluster distributes a new cluster id among its nodes. This will ultimately repair the missing connection through a similar way.
 ![self healing](https://cloud.githubusercontent.com/assets/5893428/8719794/bd1b0296-2bae-11e5-972d-97e5165a5d09.png)
 
-
+### More
+There are more aspects to the algorithm than described in this short summary. More information will be available.
 
 ## Battery Consumption
 Take a look at [[Battery Consumption]] in order to get an idea of the achievable battery runtimes with Fruitymesh.
