@@ -28,7 +28,6 @@ Some more commands are meant for UART communication with an application:
 - **UART_GET_STATUS**: Returns a status json
 - **UART_SET_CAMPAIGN [small message]**: sets a user specified scan response
 - **UART_GET_CONNECTIONS**: Queries all connected nodes for their connections and returns all received data
-
 - **UART_MODULE_SET_ACTIVE [nodeID | this] [module name] [1 | 0]**: Enables or disables a module by name
 - **UART_MODULE_SET_CONFIG [nodeID | this] [module name] [config as hex string]**: Overwrites the module config with a hex string in the format ##:##:(...):##:##
 - **UART_MODULE_GET_CONFIG [nodeID | this] [module name]**: Retrieves the module config as a hex string
