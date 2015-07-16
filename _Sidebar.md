@@ -1,10 +1,10 @@
 # Contents
 * [[Home]]
 * [[Quick Start]]
-* [[Features]]
-* [[Battery Consumption]]
 * [[Usage]]
-* [[Developers]]
+* [[Features]]
 * [[The FruityMesh Algorithm]]
+* [[Battery Consumption]]
+* [[Developers]]
 * [[Protocol Specification]]
 * [[FAQ]]
