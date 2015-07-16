@@ -1,9 +1,3 @@
-## Want to contribute?
-All kinds of contributions are welcome to us. Before you start coding, we'd love to talk to you to make sure that we get along nicely in the development process :smile: 
-
-## About forking
-We'd love to develop the FruityMesh protocol as an interoperable protocol that works across devices from different developers. If you want to make any changes to the protocol itself, please contact us first so that we can work out a mutual agreement. Every implementation that is compatible with the current official release of FruityMesh is welcome to use the M-Way Solutions Company identifier (0x024D) in the manufacturer specific data along with the current mesh identifier.
-
 #### File structure
 <pre>
 .
@@ -39,6 +33,15 @@ FruityMesh:
 - .bss + .data sections
 - heap size is dependant on the activated modules and can be queried with Utility::CheckFreeHeap();
 - Callstack is minimal but has not been measured yet
+
+## Want to contribute?
+All kinds of contributions are welcome to us. Before you start coding, we'd love to talk to you to make sure that we get along nicely in the development process :smile: 
+
+## About forking
+We'd love to develop the FruityMesh protocol as an interoperable protocol that works across devices from different developers. If you want to make any changes to the protocol itself, please contact us first so that we can work out a mutual agreement. Every implementation that is compatible with the current official release of FruityMesh is welcome to use the M-Way Solutions Company identifier (0x024D) in the manufacturer specific data along with the current mesh identifier. Be sure to read the [[Protocol Specification]] for some basics.
+
+## About contributions
+The implementation has been written in C++ because this makes it easy to implement new functionality and seperate it from other parts in a clean way. Refactoring or refinement tips are welcome. If you contribute, please comment your code thorougly and keep the implementation as readable as possible. This will help other contributors to understand the code quickly.
 
 #Licence
 FruityMesh is published under the GPLv3 version which is available in the repository.
