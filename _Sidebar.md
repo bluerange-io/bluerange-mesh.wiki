@@ -5,5 +5,6 @@
 * [[Battery Consumption]]
 * [[Usage]]
 * [[Developers]]
+* [[The FruityMesh Algorithm]]
 * [[Protocol Specification]]
 * [[FAQ]]
