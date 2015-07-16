@@ -5,4 +5,5 @@
 * [[Battery Consumption]]
 * [[Usage]]
 * [[Developers]]
+* [[Protocol Specification]]
 * [[FAQ]]
