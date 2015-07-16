@@ -1,16 +1,16 @@
 ## Spec
 Most parts of the protocol should not be modified to enable interoperability. Some of the decisions are found on this page and ongoing discussions will show whether some of these specifications should be changed.
 
-#Manufacturer id
+### Manufacturer id
 The company id 0x024D is registered with the Bluetooth SIG and may be used by any implementation that conforms to the latest specifications of the FruityMesh protocol. This is detailed here.
 
-#Mesh identifier
+### Mesh identifier
 The mesh identifier that is currently available to user is 0xF1. No other identifier shall be used. Future versions might change this identifier
 
-#Network identifier
+### Network identifier
 The network identifier can be changed by anyone and will allow different networks to coexist in the same space.
 
-#Node IDs
+### Node IDs
 The node id identifies a device uniquely in one network. Node ids are bound to some regulations:
 - 0 is the broadcast address
 - 1 - 20 000 is used to address nodes and sinks
