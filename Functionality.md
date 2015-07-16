@@ -8,5 +8,15 @@
 - StatusReporterModule for monitoring the nodes
 - ScanReporterModule to filter incoming messages
 
+## Feature Roadmap
+- Implement mesh-wide encryption by leveraging BLE connection encryption
+- Implement generic filtering in ScanningModule to filter and group packets based on different conditions
+- Implement DFU functionality over the mesh
+- Enhance the AdvertisingModule to allow different advertising messages that are rotated
+- Extend the StatusReporterModule to include more information
+- Implement message splitting
+- Implement timestamp synchronization
+- Implement configurable sleep times
+
 ## Battery Consumption
 Take a look at [[Battery Consumption]] in order to get an idea of the achievable battery runtimes with Fruitymesh.
