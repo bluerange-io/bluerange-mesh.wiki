@@ -34,7 +34,7 @@ We'd love to develop the FruityMesh protocol as an interoperable protocol that w
 Functionality that should not be part of the meshing algorithm should be placed in the module/ folder and extend the Module class. A Module will receive all events that it is interested in and can save and load its configuration from flash memory.
 
 ## Memory Requirements
-The memory requirements of the current implementation are not yet optimized much, which is why there is some effort necessary to run it on 16KB RAM chips. The binary size in Flash memory is around 30KB with Logging and the Terminal disabled when optimized.
+The memory requirements of the current implementation are not yet optimized much, which is why there is some effort necessary to run it on 16KB RAM chips. If some of the buffers are reducted with terminal and logging disabled in the config, FruityMesh will run with 16kb ram devices and the binary will be around 30kb.
 
 The RAM ressource usage is calculated as follows:
 S130 v1.0:
@@ -45,9 +45,7 @@ S130 v1.0:
 FruityMesh:
 - .bss + .data sections
 - heap size is dependant on the activated modules and can be queried with Utility::CheckFreeHeap();
-- Callstack is minimal and has not been measured yet
-
-
+- Callstack is minimal but has not been measured yet
 
 #Licence
 FruityMesh is published under the GPLv3 version which is available in the repository.
