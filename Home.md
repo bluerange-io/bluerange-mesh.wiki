@@ -1,5 +1,5 @@
 ##What it is
-FruityMesh is the first open source implementation of a mesh network that is based on standard **Bluetooth Low Energy 4.1 connections**. In contrast to meshes that use advertising and scanning, this allows for a network run with **battery powered** devices. FruityMesh works with the Nordic nRF51 chipset in combination with the S130 SoftDevice and enables tons of devices to connect to each other with its auto-meshing capabilities.
+FruityMesh is the first open source implementation of a mesh network that is based on standard **Bluetooth Low Energy 4.1 connections**. In contrast to meshes that use advertising and scanning, this allows for a network run with **battery powered** devices. FruityMesh works with the Nordic nRF51 chipset in combination with the **S130 SoftDevice** and enables tons of devices to connect to each other with its auto-meshing capabilities.
 
 ##Where to begin
 Before you begin, you should have at least two boards with the nRF51 chipset and either an external or an onboard debugger. If not, I suggest that you get two [nRF51 Dongles from Nordic](https://www.nordicsemi.com/eng/Products/nRF51-Dongle) to get you started as easily and quickly as possible.
