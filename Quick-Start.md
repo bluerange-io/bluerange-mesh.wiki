@@ -42,4 +42,4 @@ Now, connect with another Terminal to the second Node and enter *data* in the co
 You can add as many nodes as you like to the network and see how it reacts. If you remove a node, the network will try to repair this connection.
 
 ## What's next
-Take a look at the [[Functionality]] page for a detailed overview of the possibilities and check out [[Usage]] for advanced instructions. If you're ready to contribute to the development of FruityMesh, see [[Developers]] for a roadmap and for instructions on how to take part.
+Take a look at the [[Features]] page for a detailed overview of the possibilities and check out [[Usage]] for usage instructions. If you're ready to contribute to the development of FruityMesh, see [[Developers]] for a roadmap and for instructions on how to take part.
