@@ -4,6 +4,8 @@ This is the entry point of the application. First of all, the SoftDevice, Termin
 ## mesh/Node.cpp
 The Node class is responsible for building mesh connections and works hand in hand with the Connection and ConnectionManager classes to accomplish its tasks.
 
+Make sure to have a look at **Node::testDevices** and specify the nRF51 chip ids of your test devices in order to give your nodes some unique ids while testing. This makes it easier to get an overview about what's happening. The chip id is printed to the UART terminal when the node boots up.
+
 ## modules/
 This folder contains a number of modules that provide specific functionality apart from the meshing protocol. If you want to implement a new Module, you should take the template from the src_templates/ folder to get started and have a look at the TestModule and at the other Modules.
 
