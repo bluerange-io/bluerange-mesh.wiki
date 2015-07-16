@@ -1,0 +1,49 @@
+## Install
+FruityMesh was built with Eclipse and GCC and is mainly written in C++, with some small C++11 bits. Setting up the development environment is a little tedious but worth the effort once it's done. If you have installation improvements, contact us and we'll update this guide accordingly.
+
+If you just want to test the mesh as fast as possible, you can take the .hex file from the /binary folder and flash it on a nRF51 dongle by using Nordics nRFgo Studio. You must first program the latest S130 SoftDevice and then program the application.
+
+### Prerequisites
+- [Eclipse CDT](http://www.eclipse.org/downloads/packages/eclipse-ide-cc-developers/marsr)
+- [GCC ARM embedded](https://launchpad.net/gcc-arm-embedded)
+- [GNU ARM Eclipse Build Tools](http://gnuarmeclipse.livius.net/blog/build-tools-windows/)
+- [Nordic nRF51 SDK 8.1](https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v8.x.x/)
+
+The best way to get everything running is by following this tutorial:
+
+[http://embeddedsoftdev.blogspot.de/p/eclipse.html](http://embeddedsoftdev.blogspot.de/p/eclipse.html)
+
+Eclipse has some bugs concerning relative paths and appears to convert them to absolute paths from time to time, which is why you should probably replace them under C/C++ Build => Settings => [Both C and C++] => Includes => Include paths. You can find the list [here](Include Paths).
+
+The linker file is set to an absolute path, if anyone knows how to properly configure a relative path, he's welcome :-)
+
+With the release of the nRF51 8.x SDK, Nordic introduced GCC compatibility and included linker files, these have not yet been tested. Compiling FruityMesh with Keil should also be possible.
+
+
+## Get started
+- Once you've compiled FruityMesh, you should flash it on a nRF51 DK or Dongle.
+- Afterwards, you should open a Terminal (I recommend [Putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)) and connect via UART with the following settings:
+  - **Connection Type:** Serial
+  - **Speed:** 38400
+  - **Data bits:** 8
+  - **Stop Bits:** 1
+  - **Parity:** None
+  - **Flow control:** RTS/CTS (Hardware)
+- After you reset the devices, the Terminal should provide you with a prompt:
+![Terminal](https://cloud.githubusercontent.com/assets/5893428/8719642/81fd728a-2bad-11e5-93d6-6143ee00075d.png)
+- You may now enter a number of commands to trigger actions. Here are some important ones:
+  - **status:** will show you the status of the node and its connections
+  - **reset:** performs a system reset
+  - **data:** sends data through the mesh that other nodes will output to the terminal
+  - **bufferstat:** Lists buffered JOIN_ME packets
+  - **debug *TAG*:** Toggles filtering for any debug tag
+  - **debug all:** Enables all debug messages
+- Next, connect and flash another node to the network and you should observe that they connect to each other after a short amount of time. You'll see that the LED will switch from red to a single blue flash.
+- If you enter the command **leds on**, the other node should switch its led to white. When you enter **leds off**, it will go back to connection signaling mode.
+
+Now, connect with another Terminal to the second Node and enter *data* in the command prompt and observe how the data is sent to the other node and outputted on the other terminal.
+
+You can add as many nodes as you like to the network and see how it reacts. If you remove a node, the network will try to repair this connection.
+
+## What's next
+Take a look at the [[Features]] page for a detailed overview of the possibilities and check out [[Usage]] for usage instructions. If you're ready to contribute to the development of FruityMesh, see [[Developers]] for a roadmap and for instructions on how to take part.
