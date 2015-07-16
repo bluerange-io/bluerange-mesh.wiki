@@ -13,7 +13,7 @@
 ├──  ├──  nrf/         - Necessary C files/libraries for the nRF51
 ├──  ├──  utility/     - Helper Classes  
 ├──  └──  Main.cpp     -  Startup Code
-└──   templates/       - Code templates
+└──   src_templates/       - Code templates
 </pre>
 Functionality that should not be part of the meshing algorithm should be placed in the module/ folder and extend the Module class. A Module will receive all events that it is interested in and can save and load its configuration from flash memory.
 
