@@ -18,7 +18,7 @@
 Functionality that should not be part of the meshing algorithm should be placed in the module/ folder and extend the Module class. A Module will receive all events that it is interested in and can save and load its configuration from flash memory.
 
 ## Configuring FruityMesh
-Most settings are found in the config folder in Config.h. Module specific settings are kept within the Module's header and cpp file.
+Most settings are found in the config/ folder in Config.h. Module specific settings are kept within the Module's header and cpp file.
 
 ## Memory Requirements
 The memory requirements of the current implementation are not yet optimized much, which is why there is some effort necessary to run it on 16KB RAM chips. If some of the buffers are reducted with terminal and logging disabled in the config, FruityMesh will run with 16kb ram devices and the binary will be around 30kb.
