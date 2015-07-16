@@ -13,6 +13,8 @@ The best way to get everything running is by following this tutorial:
 
 [http://embeddedsoftdev.blogspot.de/p/eclipse.html](http://embeddedsoftdev.blogspot.de/p/eclipse.html)
 
+Eclipse has some bugs concerning relative paths and appears to convert them to absolute paths from time to time, which is why you should probably replace them under C/C++ Build => Settings => [Both C and C++] => Includes => Include paths. You can find the list [here](Include Paths).
+
 With the release of the nRF51 8.x SDK, Nordic introduced GCC compatibility, this has not yet been tested. Compiling FruityMesh with Keil should also be possible.
 
 
