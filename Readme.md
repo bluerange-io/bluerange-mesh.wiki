@@ -1,5 +1,5 @@
 # FruityMesh
-![FruityMesh](https://cloud.githubusercontent.com/assets/5893428/8722664/3743d1f2-2bc7-11e5-97a5-b7938edc7b76.PNG)
+![fruitymesh](https://cloud.githubusercontent.com/assets/5893428/8725233/6c3a4c04-2bd3-11e5-9922-08ac477ef6d4.PNG)
 
 FruityMesh is the first open source implementation of a mesh network that is based on standard Bluetooth Low Energy 4.1 connections. In contrast to meshes that use advertising and scanning, this allows for a network run with battery powered devices. FruityMesh works with the Nordic nRF51 chipset in combination with the S130 SoftDevice and enables tons of devices to connect to each other with its auto-meshing capabilities.
 
