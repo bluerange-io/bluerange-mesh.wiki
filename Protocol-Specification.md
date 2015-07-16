@@ -21,3 +21,9 @@ The node id identifies a device uniquely in one network. Node ids are bound to s
 
 ### JOIN_ME packet
 The JOIN_ME packet contains all the information that other nodes can use to determine their best connection partner. There is a version field that must currently be set to 0. Future JOIN_ME packets can have a different version and different values that can then be used in the Cluster Score Function.
+
+### Connection Packets
+The mesh uses a number of packets that are sent over connections, these should not be altered to ensure compatibility between nodes.
+
+### Changing the spec
+Well, this is only the start of writing a spec obviously, but there will be more and you can help to shape it. Just come and discuss with us.
