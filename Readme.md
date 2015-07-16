@@ -10,4 +10,4 @@ Documentation is the key and therefore, you should have a look at the wiki here 
 [https://github.com/mwaylabs/fruitymesh/wiki](https://github.com/mwaylabs/fruitymesh/wiki)
 
 #Development
-This project is under active development in the [M-Way Solutions Lab](http://www.mwaysolutions.com/), Germany.
+This project is under active development at the [M-Way Solutions GmbH](http://www.mwaysolutions.com/), Germany.
