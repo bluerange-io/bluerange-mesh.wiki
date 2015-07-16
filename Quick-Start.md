@@ -30,7 +30,7 @@ With the release of the nRF51 8.x SDK, Nordic introduced GCC compatibility, this
 - You may now enter a number of commands to trigger actions. Here are some important ones:
   - **status:** will show you the status of the node and its connections
   - **reset:** performs a system reset
-  - **data:** sends some data through the mesh which other nodes will output to the terminal
+  - **data:** sends data through the mesh that other nodes will output to the terminal
   - **bufferstat:** Lists buffered JOIN_ME packets
   - **debug *TAG*:** Toggles filtering for any debug tag
   - **debug all:** Enables all debug messages
