@@ -24,7 +24,10 @@ During discovery, it broadcasts its nodeId, clusterSize and clusterId along with
 ### Clustering
 Now, the real trick here is the clustering. Because every node knows the size of the cluster that it's part of, it uses this as a criteria when connecting to others. Big clusters can always decide to which nodes they want to connect and smaller clusters will have to obey. Any change in cluster size due to connection or disconnection is broadcasted through the exisiting connections.
 ![cluster forming](https://cloud.githubusercontent.com/assets/5893428/8719726/21f72bfa-2bae-11e5-9069-437b0999729f.png)
-After a few JOIN_ME packets have been collected, these are processed in the clusterScore funtion to determine the best connection partner. It will never try to connect to a node with the same clusterId which does effectively prevent loops. To ensure this, a handshake is made directly after a connection and both nodes will disconnect if they are not satisfied with their connection partner.
+After a few JOIN_ME packets have been collected, these are processed in the clusterScore funtion to determine the best connection partner. A node will never try to connect to a node with the same clusterId which does effectively prevent loops. 
+
+### Handshake
+After receiving the JOIN_ME packets, some time has passed and the other node might already be in another cluster or in a different state than before. This is why the two nodes will first do a handshake after connecting where they pass each other the latest information. Only one Handshake must happen at a time to precent race conditions. Once they are satisfied with their partner, the connection can be used, otherwise it will be disconnected.
 
 ### States
 The algorithm uses a state machine that switches between DISCOVERY (advertise and scan), BACK_OFF (do nothing), HANDSHAKE,.... 
