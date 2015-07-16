@@ -4,16 +4,6 @@ All kinds of contributions are welcome to us. Before you start coding, we'd love
 ## About forking
 We'd love to develop the FruityMesh protocol as an interoperable protocol that works across devices from different developers. If you want to make any changes to the protocol itself, please contact us first so that we can work out a mutual agreement. Every implementation that is compatible with the current official release of FruityMesh is welcome to use the M-Way Solutions Company identifier (0x024D) in the manufacturer specific data along with the current mesh identifier.
 
-## Feature Roadmap
-- Implement mesh-wide encryption by leveraging BLE connection encryption
-- Implement generic filtering in ScanningModule to filter and group packets based on different conditions
-- Implement DFU functionality over the mesh
-- Enhance the AdvertisingModule to allow different advertising messages that are rotated
-- Extend the StatusReporterModule to include more information
-- Implement message splitting
-- Implement timestamp synchronization
-- Implement configurable sleep times
-
 #### File structure
 <pre>
 .
