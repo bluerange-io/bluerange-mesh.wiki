@@ -26,7 +26,7 @@ With the release of the nRF51 8.x SDK, Nordic introduced GCC compatibility, this
   - **Parity:** None
   - **Flow control:** RTS/CTS (Hardware)
 - After you reset the devices, the Terminal should provide you with a prompt:
-![Terminal](https://cloud.githubusercontent.com/assets/5893428/8719445/2220d970-2bac-11e5-84b7-6dd477e13c2c.png)
+![Terminal]([terminal-image])
 - You may now enter a number of commands to trigger actions. Here are some important ones:
   - **status:** will show you the status of the node and its connections
   - **reset:** performs a system reset
