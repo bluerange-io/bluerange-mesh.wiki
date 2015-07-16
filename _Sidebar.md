@@ -1,7 +1,7 @@
 # Contents
 * [[Home]]
 * [[Quick Start]]
-* [[Functionality]]
+* [[Features]]
 * [[Battery Consumption]]
 * [[Usage]]
 * [[Developers]]
