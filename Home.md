@@ -13,5 +13,5 @@ We're interested in contributions of every kind, otherwise we wouldn't be here o
 [![Join the chat at https://gitter.im/mwaylabs/fruitymesh](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/mwaylabs/fruitymesh)
 
 ##Who are we?
-FruityMesh has been developed as a Master Thesis at M-Way Solutions in Germany.
+FruityMesh has been developed at the M-Way Solutions GmbH in Germany.
 Come visit us at: [http://www.mwaysolutions.com/](http://www.mwaysolutions.com/)
