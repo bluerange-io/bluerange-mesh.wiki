@@ -6,7 +6,7 @@ FruityMesh is the first open source implementation of a mesh network that is bas
 #Documentation
 [![Documentation](https://cloud.githubusercontent.com/assets/5893428/8722473/5a89169c-2bc5-11e5-9aea-02a16b3b189e.png)](https://github.com/mwaylabs/fruitymesh/wiki)
 
-Documentation is the key and therefore, you should have a look at the wiki here to get you started:
+Documentation is the key and therefore, you should have a look at the wiki to get you started:
 [https://github.com/mwaylabs/fruitymesh/wiki](https://github.com/mwaylabs/fruitymesh/wiki)
 
 #Development
