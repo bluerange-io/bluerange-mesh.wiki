@@ -1,6 +1,3 @@
-## Configuring FruityMesh
-Most settings are found in the config folder in Config.h. Module specific settings are kept within the Module's header and cpp file.
-
 ## LED codes
 When a node is plugged into power, it will first try to communicate via UART. If no communication is detected for some time, it will boot and blink its red LED which means that it is not connected to any mesh. When two nodes connect to each other, they do a handshake which is signaled by a green LED. Every connection is signaled as a short blink before a longer pause. Connections with finished handshake are blue. (This is only true for the nRF51 Dongle, LEDs on other boards may vary).
 
