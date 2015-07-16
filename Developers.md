@@ -24,15 +24,15 @@ Most settings are found in the config/ folder in Config.h. Module specific setti
 The memory requirements of the current implementation are not yet optimized much, which is why there is some effort necessary to run it on 16KB RAM chips. If some of the buffers are reducted with terminal and logging disabled in the config, FruityMesh will run with 16kb ram devices and the binary will be around 30kb.
 
 The RAM ressource usage is calculated as follows:
-S130 v1.0:
-- 8916 - 10236 bytes depending on the size of the Attribute Table
-- 4 bytes for MBR
-- 1536 bytes for the SoftDevice Callstack
+  - S130 v1.0:
+  - 8916 - 10236 bytes depending on the size of the Attribute Table
+  - 4 bytes for MBR
+  - 1536 bytes for the SoftDevice Callstack
 
-FruityMesh:
-- .bss + .data sections
-- heap size is dependant on the activated modules and can be queried with Utility::CheckFreeHeap();
-- Callstack is minimal but has not been measured yet
+- FruityMesh:
+  - .bss + .data sections
+  - heap size is dependant on the activated modules and can be queried with Utility::CheckFreeHeap();
+  - Callstack is minimal but has not been measured yet
 
 ## Want to contribute?
 All kinds of contributions are welcome to us. Before you start coding, we'd love to talk to you to make sure that we get along nicely in the development process :smile: 
