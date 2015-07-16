@@ -13,6 +13,7 @@
 ### Intro
 A mesh should be able to build and manage all connections without user interaction. There is one big restriction when it comes to BLE connections. With the S130 SoftDevice from Nordic, it is possible to manage three connections as Central and one connection as Peripheral. This will lead to problems where two nodes cannot connect to each other because their one connection as a Peripheral is already taken.
 ![impossible](https://cloud.githubusercontent.com/assets/5893428/8719553/d6cf2854-2bac-11e5-9809-3645867c7d2e.png)
+
 There is no way to know the size - or the participating nodes - of our mesh in advance. Distributing the presence of a node over long distances would be a bad idea because of the time it takes and the energy it costs. This means that every node can only see its surroundig nodes.
 
 ### Node
