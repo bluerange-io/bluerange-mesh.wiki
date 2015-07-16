@@ -1,5 +1,6 @@
 ## Simulator
 There is a mesh simulator available in the sim/ folder that demonstrates the functionality of the algorithm. You can start it bei either executing the .swf file directly or by opening the html page.
+
 ![Simulator](https://cloud.githubusercontent.com/assets/5893428/8723531/baa9cbc6-2bce-11e5-81bc-12ff97b9b50e.png)
 
 ### Usage
