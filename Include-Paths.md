@@ -1,5 +1,6 @@
 Due to a bug in Eclipse, the include paths for C and C++ are rewritten every once in a while to absolute paths. These must both be updated with the following relative paths:
 
+<pre>
 "${ProjDirPath}/inc"
 "${ProjDirPath}/inc_ustl"
 "${ProjDirPath}/inc_c"
@@ -34,7 +35,7 @@ Due to a bug in Eclipse, the include paths for C and C++ are rewritten every onc
 "${WorkspaceDirPath}/../sdk/ehal_latest/ARM/Nordic/nRF51/nrf51_sdk/components/ble/ble_services/ble_dfu"
 "${WorkspaceDirPath}/../sdk/ehal_latest/ARM/Nordic/nRF51/nrf51_sdk/components/ble/ble_services/ble_dis"
 "${WorkspaceDirPath}/../sdk/ehal_latest/ARM/Nordic/nRF51/nrf51_sdk/components/ble/ble_services/ble_dis"
-
+</pre>
 
 
 Under Linker => Library, the following data has to be entered:
