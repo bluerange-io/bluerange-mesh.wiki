@@ -18,7 +18,7 @@ There is no way to know the size - or the participating nodes - of our mesh in a
 
 ### Node
 Each node saves a few variables like network id, cluster id, cluster size and its own id. Additionally it keeps some information for each of its connections.
-![saved values](https://cloud.githubusercontent.com/assets/5893428/8719549/d6c6ed6a-2bac-11e5-9116-da7fcabe8200.png)
+![saved values](https://cloud.githubusercontent.com/assets/5893428/8719749/69b0429c-2bae-11e5-8d6d-5b1706d3f23c.png)
 During discovery, it broadcasts its nodeId, clusterSize and clusterId along with a few other measures in special advertising packets (**JOIN_ME** packets). It will also scan for some time to receive advertising packets of surrounding nodes. From these packets, it selects the best connection partner and connects to him.
 
 ### Clustering
