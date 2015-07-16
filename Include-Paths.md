@@ -39,11 +39,8 @@ Due to a bug in Eclipse, the include paths for C and C++ are rewritten every onc
 
 
 Under Linker => Library, the following data has to be entered:
-
-Libraries
-
+### Libraries
 CMSIS
 
-Search Path
-
+### Search Path
 "${WorkspaceDirPath}/../sdk/ehal_latest/ARM/Nordic/nRF51/CMSIS/Debug"
