@@ -19,14 +19,16 @@ Now, the real trick here is the clustering. Because every node knows the size of
 After a few JOIN_ME packets have been collected, these are processed in the ClusterScore function to determine the best connection partner. A node will never try to connect to a node with the same clusterId which does effectively prevent loops. 
 
 ### Handshake
-After receiving the JOIN_ME packets, some time has passed and the other node might already be in another cluster or in a different state than before. This is why the two nodes will first do a handshake after connecting where they pass each other the latest information. Only one Handshake must happen at a time to precent race conditions. Once they are satisfied with their partner, the connection can be used, otherwise it will be disconnected.
+After receiving the JOIN_ME packets, some time has passed and the other node might already be in another cluster or in a different state than before. This is why the two nodes will first do a handshake after connecting where they pass each other the latest information. Only one Handshake must happen at a time to prevent race conditions. Once they are satisfied with their partner, the connection can be used, otherwise it will be disconnected.
 
 ### States
-The algorithm uses a state machine that switches between DISCOVERY (advertise and scan), BACK_OFF (do nothing), HANDSHAKE,.... 
+The algorithm uses a state machine that switches between DISCOVERY (advertise and scan), BACK_OFF (do nothing), HANDSHAKE, and other states. This helps the node to reduce its energy usage.
 
 ### Self-Healing
 Once a connection in the cluster breaks up, the smaller cluster distributes a new cluster id among its nodes. This will ultimately repair the missing connection through a similar way.
 ![self healing](https://cloud.githubusercontent.com/assets/5893428/8719794/bd1b0296-2bae-11e5-972d-97e5165a5d09.png)
+
+After each connection loss, a node will increment its connection-loss-counter. This counter is used together with the nodeId to generate a clusterID, this is necessary because there might be cases where the founding node of a cluster can not join the cluster anymore if it generates the same clusterID again.
 
 ### More
 There are more aspects to the algorithm than described in this short summary. More information will be available.
