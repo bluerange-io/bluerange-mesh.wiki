@@ -5,9 +5,9 @@ When a node is plugged into power, it will first try to communicate via UART. If
 Any Class can implement the TerminalListener Interface and register itself with the Terminal. The Handler will be called as soon as the user enters a command. This is both used for user commands and for machine to machine communication. Commands are case insensitice. Some of the commands are:
 
 - **RESET**: Reboot the system
-- **STARTTERM**: Displays a prompt and echos back the user's input. The delete key is supported
+- **STARTTERM**: Displays a prompt and echos back the user's input (default). Backspace is supported
 - **STOPTERM**: Disables logging and is used for communication with a control application
-- **STATUS**: Displays the node's status including its connections
+- **STATUS**: Displays the node's status, including its connections
 - **STAT**: Displays a single line status
 - **BUFFERSTAT**: Displays the contents of the JOIN_ME buffer which is filled with discovery packets from surrounding nodes
 - **DATA [sink | hop | broad]**: Sends a test-data message either to the closest sink, one hop or as a broadcast
@@ -16,7 +16,7 @@ Any Class can implement the TerminalListener Interface and register itself with 
 - **CONNECT [nodeId]**: Connect to a specific node if its address has been specified under testDevices
 - **DISCONNECT [0 | 1 | 2 | 3]**: Disconnects an active connection with the given id
 - **HEAP**: Show information about the used heap size
-- **YOUSINK**: Configure a node to identify itself as a data endpoint
+- **YOUSINK**: Configure a node to identify itself as a data endpoint (will not send an update message through the network)
 - **LOSS**: Increment the connection loss counter for debugging when it is not saved persistently.
 - **DEBUG ALL** : Toggles logging of all messages, no matter what their tag is
 - **DEBUG NONE**: Disables logging completely
@@ -24,7 +24,15 @@ Any Class can implement the TerminalListener Interface and register itself with 
 - **DEBUGTAGS**: Display all current debug tags
 - **SEND [R | U | B] [#]**: Send # messages reliable / unreliable or both to all nodes in the mesh
 
-Some more commands are meant for UART communication with an application:
+There are a number of commands that are intended to be used with a control application. They will always return answers as JSON strings.
+<pre>**uart_module_trigger_action**
+uart_module_trigger_action [nodeID  | "this"] [module name] [command]
+Examples:
+uart_module_trigger_action this STATUS get_status => Status of the current node
+uart_module_trigger_action 0 STATUS get_status => Status of all connected nodes
+uart_module_trigger_action 45 STATUS led on => Switch on the LED for node 45
+uart_module_trigger_action 0 STATUS led off => Switch off LEDs for all connected nodes
+</pre>
 - **UART_GET_STATUS**: Returns a status json
 - **UART_SET_CAMPAIGN [small message]**: sets a user specified scan response
 - **UART_GET_CONNECTIONS**: Queries all connected nodes for their connections and returns all received data
