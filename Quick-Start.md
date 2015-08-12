@@ -34,7 +34,7 @@ Eclipse has some bugs concerning relative paths and appears to convert them to a
 
 The linker file is set to an absolute path, if anyone knows how to properly configure a relative path, he's welcome :-)
 
-With the release of the nRF51 8.x SDK, Nordic [introduced GCC compatibility and included linker files](https://devzone.nordicsemi.com/tutorials/7/development-with-gcc-and-eclipse/), these have not yet been tested. Compiling FruityMesh with Keil should also be possible.
+With the release of the nRF51 8.x SDK, Nordic [introduced GCC compatibility and included linker files](https://devzone.nordicsemi.com/tutorials/7/development-with-gcc-and-eclipse/), these have not yet been tested. Compiling FruityMesh with Keil should also be possible. If anyone has a good tutorial for setting up these environments, he's welcome to share.
 
 
 ## Get started
