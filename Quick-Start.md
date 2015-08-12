@@ -1,7 +1,7 @@
 ## Quick start
 FruityMesh was built with Eclipse and GCC and is mainly written in C++, with some small C++11 bits. Setting up the development environment is a little tedious but worth the effort once it's done. If you have installation improvements, contact us and we'll update this guide accordingly.
 
-You have two possibilities: **[[Flashing the precompiled firmware|Flashing the precompiled firmware]]** will take you about **5 minutes** and you're ready to go. If you want to compile it yourself you need to **[Setup Eclipse and compile FruityMesh yourself][]**. This will take you some more time until everything is ready to go.
+You have two possibilities: **[Flashing the precompiled firmware](#Flashing the precompiled firmware)** will take you about **5 minutes** and you're ready to go. If you want to compile it yourself you need to **[Setup Eclipse and compile FruityMesh yourself][]**. This will take you some more time until everything is ready to go.
 
 # Flashing the precompiled firmware
 #### 1. Download nRFgo Studio
