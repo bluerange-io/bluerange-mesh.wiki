@@ -31,9 +31,11 @@ There are a number of commands that are intended to be used with a control appli
 Sends the specified nodeID a message to trigger a command in one of its modules.
 > **uart_module_trigger_action [nodeID  | "this"] [module name] [command]**
 
-**uart_module_trigger_action 45 STATUS led on** => Switch on the LED for node 45
-**uart_module_trigger_action 0 STATUS led off** => Switch off LEDs for all connected nodes
-> **uart_module_trigger_action 0 STATUS get_connections** => get connections from all nodes
+<pre>
+uart_module_trigger_action 45 STATUS led on => Switch on the LED for node 45
+uart_module_trigger_action 0 STATUS led off => Switch off LEDs for all connected nodes
+uart_module_trigger_action 0 STATUS get_connections => get connections from all nodes
+</pre>
 
 ##### uart_module_set_config
 Sends a new module configuration to any node. This configuration is sent as a hex string. The resulting binary configuration will be copied to the module-configuration-struct of the specified module.
