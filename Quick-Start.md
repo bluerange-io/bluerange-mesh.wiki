@@ -39,31 +39,36 @@ The linker file is set to an absolute path, if anyone knows how to properly conf
 
 With the release of the nRF51 8.x SDK, Nordic [introduced GCC compatibility and included linker files](https://devzone.nordicsemi.com/tutorials/7/development-with-gcc-and-eclipse/), these have not yet been tested. Compiling FruityMesh with Keil should also be possible. If anyone has a good tutorial for setting up these environments, he's welcome to share.
 
+Once you've compiled FruityMesh, you should flash it on a nRF51 DK or Dongle.
+
 
 # Get started
-- Once you've compiled FruityMesh, you should flash it on a nRF51 DK or Dongle.
-- Afterwards, you should open a Terminal (I recommend [Putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)) and connect via UART with the following settings:
+1. Next, open a Terminal (I recommend [Putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)) and connect via UART with the following settings:
   - **Connection Type:** Serial
   - **Speed:** 38400
   - **Data bits:** 8
   - **Stop Bits:** 1
   - **Parity:** None
   - **Flow control:** RTS/CTS (Hardware)
-- After you reset the devices, the Terminal should provide you with a prompt:
+
+2. After you reset the devices, the Terminal should provide you with a prompt:
 ![Terminal](https://cloud.githubusercontent.com/assets/5893428/8719642/81fd728a-2bad-11e5-93d6-6143ee00075d.png)
-- You may now enter a number of commands to trigger actions. Here are some important ones:
+
+3. You may now enter a number of commands to trigger actions. Here are some important ones:
   - **status:** will show you the status of the node and its connections
   - **reset:** performs a system reset
   - **data:** sends data through the mesh that other nodes will output to the terminal
   - **bufferstat:** Lists buffered JOIN_ME packets
   - **debug *TAG*:** Toggles filtering for any debug tag
   - **debug all:** Enables all debug messages
-- Next, connect and flash another node to the network and you should observe that they connect to each other after a short amount of time. You'll see that the LED will switch from red to a single blue flash.
-- If you enter the command **leds on**, the other node should switch its led to white. When you enter **leds off**, it will go back to connection signaling mode.
 
-Now, connect with another Terminal to the second Node and enter *data* in the command prompt and observe how the data is sent to the other node and outputted on the other terminal.
+4. Next, connect and flash another node to the network and you should observe that they connect to each other after a short amount of time. You'll see that the LED will switch from red to a single blue flash.
 
-You can add as many nodes as you like to the network and see how it reacts. If you remove a node, the network will try to repair this connection.
+5. If you enter the command **leds on**, the other node should switch its led to white. When you enter **leds off**, it will go back to connection signaling mode.
 
-## What's next
+6. Now, connect with another Terminal to the second Node and enter *data* in the command prompt and observe how the data is sent to the other node and outputted on the other terminal.
+
+7. You can add as many nodes as you like to the network and see how it reacts. If you remove a node, the network will try to repair this connection.
+
+# What's next
 Take a look at the [[Features]] page for a detailed overview of the possibilities and check out [[Usage]] for usage instructions. If you're ready to contribute to the development of FruityMesh, see [[Developers]] for a roadmap and for instructions on how to take part.
