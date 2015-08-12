@@ -17,5 +17,6 @@ Do not hesitate to ask questions, submit issues and comment or chat with us:
 
 ## Who are we?
 ![mway_logo 1](https://cloud.githubusercontent.com/assets/5893428/9229663/8b624932-411e-11e5-93c3-cd74339bac0f.png)
+
 FruityMesh has been developed at the M-Way Solutions GmbH in Germany.
 Come visit us at: [http://www.mwaysolutions.com/](http://www.mwaysolutions.com/)
