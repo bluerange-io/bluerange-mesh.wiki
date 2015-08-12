@@ -22,7 +22,7 @@ Any Class can implement the TerminalListener Interface and register itself with 
 - **DEBUG NONE**: Disables logging completely
 - **DEBUG [tagname]**: Toggle filtering of the given tag
 - **DEBUGTAGS**: Display all current debug tags
-- **SEND [R | U | B] [#]**: Send # messages reliable / unreliable or both to all nodes in the mesh
+- **SEND [R | U | B] [#]**: Send a number of messages reliable / unreliable or both to all nodes in the mesh
 
 ## Control Commands
 There are a number of commands that are intended to be used with a control application. They will always return answers as JSON strings.
