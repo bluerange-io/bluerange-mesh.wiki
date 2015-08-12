@@ -70,3 +70,6 @@ Under good conditions, connections should not break up often. While everything i
 
 ###How to help?
 It is still unclear which intervals provide a good performance/energy balance, help us to find the best settings. The slave connection procedure still has problems with high intervals as of now.
+
+The currents of the development board can be measured according to the nRF51-DK Guide and this tutorial:
+[https://devzone.nordicsemi.com/tutorials/11/nrf51-current-consumption-guide/](https://devzone.nordicsemi.com/tutorials/11/nrf51-current-consumption-guide/)
