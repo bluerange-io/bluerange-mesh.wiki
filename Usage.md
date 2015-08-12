@@ -24,6 +24,7 @@ Any Class can implement the TerminalListener Interface and register itself with 
 - **DEBUGTAGS**: Display all current debug tags
 - **SEND [R | U | B] [#]**: Send # messages reliable / unreliable or both to all nodes in the mesh
 
+## Control Commands
 There are a number of commands that are intended to be used with a control application. They will always return answers as JSON strings.
 
 #### uart_module_trigger_action
@@ -31,9 +32,11 @@ Sends the specified nodeID a message to trigger a command in one of its modules.
 > uart_module_trigger_action [nodeID  | "this"] [module name] [command]
 
 **Examples:**
+<pre>
 uart_module_trigger_action 45 STATUS led on => Switch on the LED for node 45
 uart_module_trigger_action 0 STATUS led off => Switch off LEDs for all connected nodes
 uart_module_trigger_action 0 STATUS get_connections => get connections from all nodes
+</pre>
 
 #### uart_module_set_config
 
@@ -44,4 +47,3 @@ uart_module_trigger_action 0 STATUS get_connections => get connections from all 
 - **UART_MODULE_SET_ACTIVE [nodeID | this] [module name] [1 | 0]**: Enables or disables a module by name
 - **UART_MODULE_SET_CONFIG [nodeID | this] [module name] [config as hex string]**: Overwrites the module config with a hex string in the format ##:##:(...):##:##
 - **UART_MODULE_GET_CONFIG [nodeID | this] [module name]**: Retrieves the module config as a hex string
-
