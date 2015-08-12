@@ -11,6 +11,8 @@ Take some nRF51 devices, flash them with FruityMesh and expect them to connect t
 
 ## Talk to us
 We're interested in contributions of every kind, otherwise we wouldn't be here on GitHub. If you have questions on how to help and bring the technology forward, do not hesitate to contact us. Make sure to read the [[Developers]] page to find out how to help.
+
+Do not hesitate to ask questions, submit issues and comment or chat with us:
 [![Join the chat at https://gitter.im/mwaylabs/fruitymesh](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/mwaylabs/fruitymesh)
 
 ## Who are we?
