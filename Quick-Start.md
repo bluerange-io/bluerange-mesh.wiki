@@ -1,8 +1,23 @@
-## Install
+## Quick start
 FruityMesh was built with Eclipse and GCC and is mainly written in C++, with some small C++11 bits. Setting up the development environment is a little tedious but worth the effort once it's done. If you have installation improvements, contact us and we'll update this guide accordingly.
 
-If you just want to test the mesh as fast as possible, you can take the .hex file from the /binary folder and flash it on a nRF51 dongle by using Nordics nRFgo Studio. You must first program the latest S130 SoftDevice and then program the application.
+You have two possibilities: **[Flashing the precompiled firmware](#Flashing the precompiled firmware)** will take you about **5 minutes** and you're ready to go. If you want to compile it yourself you need to **[Setup Eclipse and compile FruityMesh yourself](Setup Eclipse and compile FruityMesh yourself)**. This will take you some more time until everything is ready to go.
 
+# Flashing the precompiled firmware
+#### 1. Download nRFgo Studio
+nRFgo Studio is a tool that lists all of your development devices and lets you flash a Bluetooth Low Energy software stack and an application. Get it here:
+> https://www.nordicsemi.com/chi/node_176/2.4GHz-RF/nRFgo-Studio#Downloads
+
+#### 2. Download the latest Release of the S130 SoftDevice
+The SoftDevice enables the application to use Bluetooth Low Energy and is available from here (download the latest 1.0.0 version of the S130-SD):
+> https://www.nordicsemi.com/eng/Products/Bluetooth-Smart-Bluetooth-low-energy/nRF51822#Downloads
+
+#### 3. Flash the SoftDevice and the Application
+In nRFgo Studio, select your development board, program the s130_nrf51_####_softdevice.hex and afterwards program the latest version of the FruityMesh Application from the `fruitymesh/binary/` folder.
+
+![nrfgostudio](https://cloud.githubusercontent.com/assets/5893428/9220719/d0517264-40e4-11e5-8af5-edac1dc5bd8a.png)
+
+# Setup Eclipse and compile FruityMesh yourself
 ### Prerequisites
 - [Eclipse CDT](http://www.eclipse.org/downloads/packages/eclipse-ide-cc-developers/marsr)
 - [GCC ARM embedded](https://launchpad.net/gcc-arm-embedded)
