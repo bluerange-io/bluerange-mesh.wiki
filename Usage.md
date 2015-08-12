@@ -25,14 +25,19 @@ Any Class can implement the TerminalListener Interface and register itself with 
 - **SEND [R | U | B] [#]**: Send # messages reliable / unreliable or both to all nodes in the mesh
 
 There are a number of commands that are intended to be used with a control application. They will always return answers as JSON strings.
-<pre>**uart_module_trigger_action**
-uart_module_trigger_action [nodeID  | "this"] [module name] [command]
-Examples:
-uart_module_trigger_action this STATUS get_status => Status of the current node
-uart_module_trigger_action 0 STATUS get_status => Status of all connected nodes
+
+#### uart_module_trigger_action
+Sends the specified nodeID a message to trigger a command in one of its modules.
+> uart_module_trigger_action [nodeID  | "this"] [module name] [command]
+
+**Examples:**
 uart_module_trigger_action 45 STATUS led on => Switch on the LED for node 45
 uart_module_trigger_action 0 STATUS led off => Switch off LEDs for all connected nodes
-</pre>
+uart_module_trigger_action 0 STATUS get_connections => get connections from all nodes
+
+#### uart_module_set_config
+
+
 - **UART_GET_STATUS**: Returns a status json
 - **UART_SET_CAMPAIGN [small message]**: sets a user specified scan response
 - **UART_GET_CONNECTIONS**: Queries all connected nodes for their connections and returns all received data
