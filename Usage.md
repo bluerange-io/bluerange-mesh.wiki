@@ -27,19 +27,23 @@ Any Class can implement the TerminalListener Interface and register itself with 
 ## Control Commands
 There are a number of commands that are intended to be used with a control application. They will always return answers as JSON strings.
 
-#### uart_module_trigger_action
+##### uart_module_trigger_action
 Sends the specified nodeID a message to trigger a command in one of its modules.
-> uart_module_trigger_action [nodeID  | "this"] [module name] [command]
+> **uart_module_trigger_action [nodeID  | "this"] [module name] [command]**
 
-**Examples:**
 <pre>
 uart_module_trigger_action 45 STATUS led on => Switch on the LED for node 45
 uart_module_trigger_action 0 STATUS led off => Switch off LEDs for all connected nodes
 uart_module_trigger_action 0 STATUS get_connections => get connections from all nodes
 </pre>
 
-#### uart_module_set_config
+##### uart_module_set_config
+Sends a new module configuration to any node. This configuration is sent as a hex string. The resulting binary configuration will be copied to the module-configuration-struct of the specified module.
 
+
+<pre>
+uart_module_set_config 0 ADV 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02:15:B9:40:7F:30:F5:F8:46:6E:AF:F9:25:55:6B:57:FE:6D:00:01:00:02:D0:00 => Tells all connected nodes to broadcast an iBeacon message with the Estimote UUID, the major of 1, minor of 2 and a calibrated RSSI of -48
+</pre>
 
 - **UART_GET_STATUS**: Returns a status json
 - **UART_SET_CAMPAIGN [small message]**: sets a user specified scan response
