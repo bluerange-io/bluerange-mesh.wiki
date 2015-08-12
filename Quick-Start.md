@@ -59,14 +59,14 @@ Once you've compiled FruityMesh, you should flash it on a nRF51 DK or Dongle.
   - **reset:** performs a system reset
   - **data:** sends data through the mesh that other nodes will output to the terminal
   - **bufferstat:** Lists buffered JOIN_ME packets
+  - **debug all:** Enables/Disables all debug messages with their debug tags
   - **debug *TAG*:** Toggles filtering for any debug tag
-  - **debug all:** Enables all debug messages
 
 4. Next, connect and flash another node to the network and you should observe that they connect to each other after a short amount of time. You'll see that the LED will switch from red to a single blue flash.
 
 5. If you enter the command **leds on**, the other node should switch its led to white. When you enter **leds off**, it will go back to connection signaling mode.
 
-6. Now, connect with another Terminal to the second Node and enter *data* in the command prompt and observe how the data is sent to the other node and outputted on the other terminal.
+6. Now, connect with another Terminal to the second Node and enter **data** in the command prompt and observe how the data is sent to the other node and outputted on the other terminal.
 
 7. You can add as many nodes as you like to the network and see how it reacts. If you remove a node, the network will try to repair this connection.
 
