@@ -39,16 +39,20 @@ uart_module_trigger_action 0 STATUS get_connections => get connections from all 
 
 ##### uart_module_set_config
 Sends a new module configuration to any node. This configuration is sent as a hex string. The resulting binary configuration will be copied to the module-configuration-struct of the specified module.
-
+> **uart_module_set_config[nodeID  | "this"] [module name] [hex-string]**
 
 <pre>
 Tell all connected nodes to broadcast an iBeacon message with the Estimote UUID, the major of 1, minor of 2 and a calibrated RSSI of -48:
 uart_module_set_config 0 ADV 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02:15:B9:40:7F:30:F5:F8:46:6E:AF:F9:25:55:6B:57:FE:6D:00:01:00:02:D0:00
+
+Tell 
 </pre>
 
-- **UART_GET_STATUS**: Returns a status json
-- **UART_SET_CAMPAIGN [small message]**: sets a user specified scan response
-- **UART_GET_CONNECTIONS**: Queries all connected nodes for their connections and returns all received data
-- **UART_MODULE_SET_ACTIVE [nodeID | this] [module name] [1 | 0]**: Enables or disables a module by name
-- **UART_MODULE_SET_CONFIG [nodeID | this] [module name] [config as hex string]**: Overwrites the module config with a hex string in the format ##:##:(...):##:##
-- **UART_MODULE_GET_CONFIG [nodeID | this] [module name]**: Retrieves the module config as a hex string
+##### uart_module_set_active
+Activates or deactivates a specific module.
+> uart_module_set_active [nodeID | "this"] [module name] [1 | 0]
+
+<pre>
+uart_module_set_active 0 SCAN 1 => activates the scan module
+uart_module_set_active 0 ADV 0 => deactivates the advertising module
+</pre>
