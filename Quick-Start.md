@@ -19,6 +19,9 @@ In nRFgo Studio, select your development board, program the s130_nrf51_####_soft
 
 ![nrfgostudio](https://cloud.githubusercontent.com/assets/5893428/9220719/d0517264-40e4-11e5-8af5-edac1dc5bd8a.png)
 
+#### 4. Get started
+You're now ready to test FruityMesh. Continue [here](#get-started).
+
 # Setup Eclipse and compile FruityMesh yourself
 ### Prerequisites
 - [Eclipse CDT](http://www.eclipse.org/downloads/packages/eclipse-ide-cc-developers/marsr)
@@ -37,7 +40,7 @@ The linker file is set to an absolute path, if anyone knows how to properly conf
 With the release of the nRF51 8.x SDK, Nordic [introduced GCC compatibility and included linker files](https://devzone.nordicsemi.com/tutorials/7/development-with-gcc-and-eclipse/), these have not yet been tested. Compiling FruityMesh with Keil should also be possible. If anyone has a good tutorial for setting up these environments, he's welcome to share.
 
 
-## Get started
+# Get started
 - Once you've compiled FruityMesh, you should flash it on a nRF51 DK or Dongle.
 - Afterwards, you should open a Terminal (I recommend [Putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)) and connect via UART with the following settings:
   - **Connection Type:** Serial
