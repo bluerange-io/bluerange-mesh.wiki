@@ -15,15 +15,15 @@
 ├──  └──  Main.cpp     -  Startup Code
 └──   src_templates/       - Code templates
 </pre>
-Functionality that should not be part of the meshing algorithm should be placed in the module/ folder and extend the Module class. A Module will receive all events that it is interested in and can save and load its configuration from flash memory.
+Functionality that is not part of the meshing algorithm should be placed in the `fruitymesh/modules/` folder and extend the Module class. A Module will receive all events that it is interested in and can save and load its configuration from flash memory. It can be instantiated multiple times if needed.
 
 Have a look at [[Class Structure]] for some more detailed explanations on how the code is structured.
 
 ## Configuring FruityMesh
-Most settings are found in the config/ folder in Config.h. Module specific settings are kept within the Module's header and cpp file.
+Most settings are found in the `fruitymesh/config/` folder in Config.h. Module specific settings are kept within the Module's header and cpp file.
 
 ## Memory Requirements
-The memory requirements of the current implementation are not yet optimized much, which is why there is some effort necessary to run it on 16KB RAM chips. If some of the buffers are reducted with terminal and logging disabled in the config, FruityMesh will run with 16kb ram devices and the binary will be around 30kb.
+The memory requirements of the current implementation are not yet optimized much, which is why there is some effort necessary to run it on 16KB RAM chips. If some of the buffers are reduced and the terminal and logging are disabled in the config, FruityMesh will run with 16kb ram devices and the binary will be around 30kb.
 
 The RAM ressource usage is calculated as follows:
 - S130 v1.0:
