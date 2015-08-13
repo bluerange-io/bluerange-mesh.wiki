@@ -17,7 +17,7 @@
 </pre>
 Functionality that is not part of the meshing algorithm should be placed in the `fruitymesh/modules/` folder and extend the Module class. A Module will receive all events that it is interested in and can save and load its configuration from flash memory. It can be instantiated multiple times if needed.
 
-Have a look at [[Class Structure]] for some more detailed explanations on how the code is structured.
+Have a look at **[[Class Structure]]** for some more detailed explanations on how the code is structured.
 
 ## Configuring FruityMesh
 Most settings are found in the `fruitymesh/config/` folder in Config.h. Module specific settings are kept within the Module's header and cpp file.
