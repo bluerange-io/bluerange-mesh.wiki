@@ -90,3 +90,5 @@ Once you've compiled FruityMesh, you should flash it on a nRF51 DK or Dongle. Th
 
 # What's next
 Take a look at the [[Features]] page for a detailed overview of the possibilities and check out [[Usage]] for usage instructions. If you're ready to contribute to the development of FruityMesh, see [[Developers]] for a roadmap and for instructions on how to take part.
+
+If you want to start programming with FruityMesh, you should definitely have a look at the [[Tutorials]] page for some guided introduction.
