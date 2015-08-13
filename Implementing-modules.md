@@ -83,10 +83,57 @@ if(commandName == "PINGMOD"){
 
 	packet.moduleId = moduleId;
 	packet.data[0] = PingModuleTriggerActionMessages::TRIGGER_PING;
+	packet.data[1] = 123;
 
 
-	cm->SendMessageToReceiver(NULL, (u8*)&packet, SIZEOF_CONN_PACKET_MODULE_REQUEST+1, true);
+	cm->SendMessageToReceiver(NULL, (u8*)&packet, SIZEOF_CONN_PACKET_MODULE_REQUEST+2, true);
 
 	return true;
 }
 ```
+This code defines a new instance of the connPacketModuleRequest struct and fills the packet header with the correct information. It is a trigger_action message that is generally meant for all messages that originate from a module which will trigger an action in the same module on another node. The action that should be triggered is currently written in the data-field (will be changed in the future). Some more data '123' is transmitted for illustration purpose.
+The ConnectionManager (cm) will handle the transmission of this packet, it will copy the packet to its buffer and queue the packet transmission. It is important to pass the size of the packet. +2 means that we have used two additional bytes in the data segment. The last parameter is used to specify that this packet should be transmitted by using BLE-acknowledged packet transmission (WRITE_REQ).
+
+#### Step 6
+Next, we want to see if the packet arrived at its destination, we'll need to implement the ConnectionPacketReceivedEventHandler in our PingModule which looks like this:
+```C++
+void PingModule::ConnectionPacketReceivedEventHandler(connectionPacket* inPacket, Connection* connection, connPacketHeader* packetHeader, u16 dataLength)
+{
+	//Must call superclass for handling
+	Module::ConnectionPacketReceivedEventHandler(inPacket, connection, packetHeader, dataLength);
+
+	//Filter trigger_action messages
+	if(packetHeader->messageType == MESSAGE_TYPE_MODULE_TRIGGER_ACTION){
+		connPacketModuleRequest* packet = (connPacketModuleRequest*)packetHeader;
+
+		//Check if our module is meant and we should trigger an action
+		if(packet->moduleId == moduleId){
+			//It's a ping message
+			if(packet->data[0] == PingModuleTriggerActionMessages::TRIGGER_PING){
+
+				//Inform the user
+				logt("PINGMOD", "Ping request received with data: %d", packet->data[1]);
+				
+				//TODO: Send PING_RESPONSE
+				
+			}
+		}
+	}
+}
+```
+In the `PingModule.h`, you must now also add the definition for this handler or uncomment it.
+
+We can now perform a simple test by flashing this new firmware on our development board again. There is a simple trick that allows us to test the functionality with a single node by pinging the node itself:
+
+![pingmod_2](https://cloud.githubusercontent.com/assets/5893428/9250812/144aad46-41d0-11e5-8847-da2c3429cc81.PNG)
+
+The ConnectionManager will parse the packet and will route it in the packetHandler without broadcasting it. This serves as a kind of localhost command. As you can see, the packet triggered the appropriate action in the node.
+
+#### Step 7
+With this working, you should now perform a test with two different nodes. Flash both of them, connect with two terminals and watch how the packet is delivered:
+
+![pingmod_3](https://cloud.githubusercontent.com/assets/5893428/9250953/dd4425f6-41d0-11e5-8725-43ecac54bae4.PNG)
+
+#### Step 8
+
+
