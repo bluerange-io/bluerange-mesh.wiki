@@ -6,6 +6,7 @@
 * [[The FruityMesh Algorithm]]
 * [[Battery Consumption]]
 * [[Developers]]
+* [[Tutorials]]
 * [[Class Structure]]
 * [[Protocol Specification]]
 * [[FAQ]]
