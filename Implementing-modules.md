@@ -1,7 +1,4 @@
-## Unfinished tutorial, currently working on this :-)
-
-
-This tutorial should guide anyone through the process of creating a new FruityMesh module.
+This tutorial should guide anyone through the process of creating a new FruityMesh module. We'll implement a PingModule that allows us to ping a node and get its response. You'd normally implement ping functionality into the StatusReporterModule, which is where it belongs, but the use-case acts as a good and easy example for building your own module. You can find the finished files in the folder `fruitymesh/src_examples/` or you can just follow the tutorial.
 
 ### What is a Module
 Modules are used to structure functionality that does not directly interfer with the mesh-logic. Modules extend the Module.cpp class. Each module has the possibility to save a **persistent configuration**. It can be loaded or unloaded and it is possible to decide which modules are part of the firmware during compile time. A module can choose to register a **UART listener** and react on commands, it can also **output to UART** for logging or communication purposes. It can also **send data packets** through the mesh and **receive data**.
@@ -196,7 +193,7 @@ void PingModule::ConnectionPacketReceivedEventHandler(connectionPacket* inPacket
 This code sends a response to the ping request, includes the data that came with the initial request and adds some more data.
 
 #### Step 9
-That's it, you should now be able to ping any node in the mesh network and see its response:
+That's it, you should now be able to ping any node in the mesh network and see its response. The intermediate nodes will automatically route all traffic without having to know what kind of message it is.
 
 ![pingmod_4](https://cloud.githubusercontent.com/assets/5893428/9251302/cb38c84c-41d2-11e5-95e7-f1bc9faef11c.PNG)
 
