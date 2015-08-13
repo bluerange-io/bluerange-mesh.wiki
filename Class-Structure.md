@@ -9,6 +9,8 @@ Make sure to have a look at **Node::testDevices** and specify the nRF51 chip ids
 ## modules/
 This folder contains a number of modules that provide specific functionality apart from the meshing protocol. If you want to implement a new Module, you should take the template from the `fruitymesh/src_templates/` folder to get started and have a look at the StatusModule to get an idea of how to implement additional functionality.
 
+If you want to learn more about modules, have at look at this tutorial about [[Implementing a Custom Module]]
+
 ## base/
 The base folder contains a few classes that are meant as wrappers to the S130 API, these should be made bullet-proof and should be extended to wrap most of the needed functionality to make the code portable.
 
