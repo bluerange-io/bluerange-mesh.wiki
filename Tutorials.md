@@ -1,2 +1,2 @@
-### Tutorials
-[[Implementing a Custom Module]]
+## [[Implementing a Custom Module]]
+FruityMesh consists of Modules, if you want to know more about modules and about how you can write your own, have a look at this tutorial that will guide you through the necessary steps on how to create a Module that can send and receive ping requests.
