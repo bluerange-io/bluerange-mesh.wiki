@@ -1,2 +1,2 @@
 ### Tutorials
-[[Tutorial: Implementing a Custom Module]]
+[Implementing a Custom Module](#Tutorial: Implementing a Custom Module)
