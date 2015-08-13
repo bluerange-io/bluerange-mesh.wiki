@@ -4,7 +4,7 @@ FruityMesh is the first open source implementation of a mesh network that is bas
 
 ## Where to begin
 Before you begin, you should have at least two boards with the nRF51 chipset and either an external or an onboard debugger. If not, I suggest that you get two [nRF51 Dongles from Nordic](https://www.nordicsemi.com/eng/Products/nRF51-Dongle) to get you started as easily and quickly as possible.
-Next, have a look at the [[Quick Start]] page to get everything running.
+Next, have a look at the **[[Quick Start]]** page to get everything running.
 
 ## What to expect
 Take some nRF51 devices, flash them with FruityMesh and expect them to connect to each other in an instant. Open the terminal and send them some commands over the mesh, trigger LEDs or watch some data going through. Power consumption is minimal with the right settings. But do not expect this implementation to be free of bugs in the current state.
