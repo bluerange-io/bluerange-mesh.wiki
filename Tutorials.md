@@ -1,4 +1,4 @@
 This page strives to be a collection of tutorials around FruityMesh. If you want to write your own and submit it, you are very welcome.
 
-### [[Implementing a Custom Module]]
+### Tutorial: [[Implementing a Custom Module]]
 FruityMesh consists of Modules, if you want to know more about modules and about how you can write your own, have a look at this tutorial that will guide you through the necessary steps on how to create a Module that can send and receive ping requests.
