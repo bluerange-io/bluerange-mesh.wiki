@@ -135,5 +135,71 @@ With this working, you should now perform a test with two different nodes. Flash
 ![pingmod_3](https://cloud.githubusercontent.com/assets/5893428/9250953/dd4425f6-41d0-11e5-8725-43ecac54bae4.PNG)
 
 #### Step 8
+Now, a proper ping message should, well, .... ping. That's why we need a return packet. Go to `PingModule.h` and add another enum that contains action responses:
+```C++
+enum PingModuleActionResponseMessages{
+	PING_RESPONSE=0
+};
+```
+Then, go back to your .cpp file and insert this updated code:
+```C++
+void PingModule::ConnectionPacketReceivedEventHandler(connectionPacket* inPacket, Connection* connection, connPacketHeader* packetHeader, u16 dataLength)
+{
+	//Must call superclass for handling
+	Module::ConnectionPacketReceivedEventHandler(inPacket, connection, packetHeader, dataLength);
 
+	//Filter trigger_action messages
+	if(packetHeader->messageType == MESSAGE_TYPE_MODULE_TRIGGER_ACTION){
+		connPacketModuleRequest* packet = (connPacketModuleRequest*)packetHeader;
 
+		//Check if our module is meant and we should trigger an action
+		if(packet->moduleId == moduleId){
+			//It's a ping message
+			if(packet->data[0] == PingModuleTriggerActionMessages::TRIGGER_PING){
+
+				//Inform the user
+				logt("PINGMOD", "Ping request received with data: %d", packet->data[1]);
+
+				//Send PING_RESPONSE
+				connPacketModuleRequest outPacket;
+				outPacket.header.messageType = MESSAGE_TYPE_MODULE_ACTION_RESPONSE;
+				outPacket.header.sender = node->persistentConfig.nodeId;
+				outPacket.header.receiver = packetHeader->sender;
+
+				outPacket.moduleId = moduleId;
+				outPacket.data[0] = PingModuleActionResponseMessages::PING_RESPONSE;
+				outPacket.data[1] = packet->data[1];
+				outPacket.data[2] = 111;
+
+				cm->SendMessageToReceiver(NULL, (u8*)&outPacket, SIZEOF_CONN_PACKET_MODULE_REQUEST+3, true);
+
+			}
+		}
+	}
+
+	//Parse Module action_response messages
+	if(packetHeader->messageType == MESSAGE_TYPE_MODULE_ACTION_RESPONSE){
+
+		connPacketModuleRequest* packet = (connPacketModuleRequest*)packetHeader;
+
+		//Check if our module is meant and we should trigger an action
+		if(packet->moduleId == moduleId)
+		{
+			//Somebody reported its connections back
+			if(packet->data[0] == PingModuleActionResponseMessages::PING_RESPONSE){
+				logt("PINGMOD", "Ping came back from %u with data %d, %d", packet->header.sender, packet->data[1], packet->data[2]);
+			}
+		}
+	}
+}
+```
+This code sends a response to the ping request, includes the data that came with the initial request and adds some more data.
+
+#### Step 9
+That's it, you should now be able to ping any node in the mesh network and see its response:
+
+![pingmod_4](https://cloud.githubusercontent.com/assets/5893428/9251302/cb38c84c-41d2-11e5-95e7-f1bc9faef11c.PNG)
+
+You would probably want to use a counter with the ping message to generate a handle for a ping. Then, you'd be able to calculate the time that it took for the packet to come back through the mesh. And as I've said initially, you would not necessarily want to create new module for pinging other nodes but you'd include this in the StatusReporterModule.
+
+I hope you've been successful by following this tutorial and I'll wait for the modules that you implement on top of Fruitymesh :-)
