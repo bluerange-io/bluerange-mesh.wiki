@@ -14,7 +14,7 @@ Here is an overview of the handlers that it can use:
 I will now guide you through the steps to implement a simple module that can ping another node over the network and parse the response.
 
 #### Step 1
-First, clone the `TemplateModule.cpp` file from the `fruitymesh/src_templates` folder into `fruitymesh/src/modules/PingModule.cpp`, afterwards, do the same with `TemplateModule.h` but put it in the `fruitymesh/inc/` folder. You must of course refactor the Method names and some more variales, just use the search function and look out for the string "template" anywhere in those two files.
+First, clone the `TemplateModule.cpp` file from the `fruitymesh/src_examples` folder into `fruitymesh/src/modules/PingModule.cpp`, afterwards, do the same with `TemplateModule.h` but put it in the `fruitymesh/inc/` folder. You must of course refactor the Method names and some more variales, just use the search function and look out for the string "template" anywhere in those two files.
 
 #### Step 2
 Activate your module by instantiating it in the constructor of `fruitymesh/src/mesh/Node.cpp` right where all the other modules are instantiated. You might have to increase the MAX_MODULE_COUNT in `fruitymesh/config/Config.h`. Your PingModule Constructor needs a moduleID for instantiation. All module Ids are specified in the Config.h (enum moduleID) as well. You should add a new enum entry under the section "Custom modules", e.g. `PING_MODULE_ID=30010`.
