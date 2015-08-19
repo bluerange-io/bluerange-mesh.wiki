@@ -6,7 +6,7 @@ A mesh should be able to build and manage all connections without user interacti
 There is no way to know the size - or the participating nodes - of our mesh in advance. Distributing the presence of a node over long distances would be a bad idea because of the time it takes and the energy it costs. This means that every node can only see its surroundig nodes.
 
 ### Simulator
-There is a [[Simulator]] available that will show you how the algorithm works.
+There is a **[[Simulator]]** available that will show you how the algorithm works. Just have a look at the `fruitymesh/sim` folder and open it in the your browser of choice.
 
 ### Node
 Each node saves a few variables like network id, cluster id, cluster size and its own id. Additionally it keeps some information for each of its connections.
