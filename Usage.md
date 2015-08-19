@@ -4,25 +4,25 @@ When a node is plugged into power, it will first try to communicate via UART. If
 ## Terminal Commands
 Any Class can implement the TerminalListener Interface and register itself with the Terminal. The Handler will be called as soon as the user enters a command. This is both used for user commands and for machine to machine communication. Commands are case insensitice. Some of the commands are:
 
-- **RESET**: Reboot the system
-- **STARTTERM**: Displays a prompt and echos back the user's input (default). Backspace is supported
-- **STOPTERM**: Disables logging and is used for communication with a control application
-- **STATUS**: Displays the node's status, including its connections
-- **STAT**: Displays a single line status
-- **BUFFERSTAT**: Displays the contents of the JOIN_ME buffer which is filled with discovery packets from surrounding nodes
-- **DATA [sink | hop | broad]**: Sends a test-data message either to the closest sink, one hop or as a broadcast
-- **DISCOVERY [HIGH | LOW | OFF]**: Switches to a specific discovery state
-- **STOP/START**: Disable/Enable the node's state machine
-- **CONNECT [nodeId]**: Connect to a specific node if its address has been specified under testDevices
-- **DISCONNECT [0 | 1 | 2 | 3]**: Disconnects an active connection with the given id
-- **HEAP**: Show information about the used heap size
-- **YOUSINK**: Configure a node to identify itself as a data endpoint (will not send an update message through the network)
-- **LOSS**: Increment the connection loss counter for debugging when it is not saved persistently.
-- **DEBUG ALL** : Toggles logging of all messages, no matter what their tag is
-- **DEBUG NONE**: Disables logging completely
-- **DEBUG [tagname]**: Toggle filtering of the given tag
-- **DEBUGTAGS**: Display all current debug tags
-- **SEND [R | U | B] [#]**: Send an even number of messages reliable / unreliable or both to all nodes in the mesh
+- **reset**: Reboot the system
+- **startterm**: Displays a prompt and echos back the user's input (default). Backspace is supported
+- **stopterm**: Disables logging and is used for communication with a control application
+- **status**: Displays the node's status, including its connections
+- **stat**: Displays a single line status
+- **bufferstat**: Displays the contents of the JOIN_ME buffer which is filled with discovery packets from surrounding nodes
+- **data [sink | hop | broad]**: Sends a test-data message either to the closest sink, one hop or as a broadcast
+- **discovery [high | low | off]**: Switches to a specific discovery state
+- **stop/start**: Disable/Enable the node's state machine
+- **connect [nodeId]**: Connect to a specific node if its address has been specified under testDevices
+- **disconnect [0 | 1 | 2 | 3]**: Disconnects an active connection with the given id
+- **heap**: Show information about the used heap size
+- **yousink**: Configure a node to identify itself as a data endpoint (will not send an update message through the network)
+- **loss**: Increment the connection loss counter for debugging when it is not saved persistently.
+- **debug all** : Toggles logging of all messages, no matter what their tag is
+- **debug none**: Disables logging completely
+- **debug [tagname]**: Toggle filtering of the given tag
+- **debugtags**: Display all current debug tags
+- **send [r | u | b] [#]**: Send an even number of messages reliable / unreliable or both to all nodes in the mesh
 
 ## Control Commands
 There are a number of commands that are intended to be used with a control application. They will always return answers as JSON strings.
@@ -32,9 +32,9 @@ Sends the specified nodeID a message to trigger a command in one of its modules.
 > **uart_module_trigger_action [nodeID  | "this"] [module name] [command]**
 
 <pre>
-uart_module_trigger_action 45 STATUS led on => Switch on the LED for node 45
-uart_module_trigger_action 0 STATUS led off => Switch off LEDs for all connected nodes
-uart_module_trigger_action 0 STATUS get_connections => get connections from all nodes
+uart_module_trigger_action 45 status led on => Switch on the LED for node 45
+uart_module_trigger_action 0 status led off => Switch off LEDs for all connected nodes
+uart_module_trigger_action 0 status get_connections => get connections from all nodes
 </pre>
 
 ##### uart_module_set_config
@@ -43,7 +43,7 @@ Sends a new module configuration to any node. This configuration is sent as a he
 
 <pre>
 Tell all connected nodes to broadcast an iBeacon message with the Estimote UUID, the major of 1, minor of 2 and a calibrated RSSI of -48:
-uart_module_set_config 0 ADV 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02:15:B9:40:7F:30:F5:F8:46:6E:AF:F9:25:55:6B:57:FE:6D:00:01:00:02:D0:00
+uart_module_set_config 0 adv 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02:15:B9:40:7F:30:F5:F8:46:6E:AF:F9:25:55:6B:57:FE:6D:00:01:00:02:D0:00
 </pre>
 
 ##### uart_module_set_active
@@ -51,6 +51,6 @@ Activates or deactivates a specific module.
 > uart_module_set_active [nodeID | "this"] [module name] [1 | 0]
 
 <pre>
-uart_module_set_active 0 SCAN 1 => activates the scan module
-uart_module_set_active 0 ADV 0 => deactivates the advertising module
+uart_module_set_active 0 scan 1 => activates the scan module
+uart_module_set_active 0 adv 0 => deactivates the advertising module
 </pre>
