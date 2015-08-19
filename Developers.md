@@ -13,7 +13,7 @@
 ├──  ├──  nrf/         - Necessary C files/libraries for the nRF51
 ├──  ├──  utility/     - Helper Classes  
 ├──  └──  Main.cpp     -  Startup Code
-└──   src_templates/       - Code templates
+└──   src_examples/       - Code templates and examples
 </pre>
 Functionality that is not part of the meshing algorithm should be placed in the `fruitymesh/modules/` folder and extend the Module class. A Module will receive all events that it is interested in and can save and load its configuration from flash memory. It can be instantiated multiple times if needed.
 
