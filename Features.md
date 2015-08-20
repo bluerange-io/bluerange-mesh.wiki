@@ -7,7 +7,7 @@
 - AdvertisingModule for custom broadcast messages
 - StatusReporterModule for monitoring the nodes
 - ScanReporterModule to filter incoming messages
-- Time Synchronisation over the mesh (see [[Usage#Sync]])
+- Time Synchronisation over the mesh (see [[Usage]])
 
 ## Feature Roadmap
 - Implement mesh-wide encryption by leveraging BLE connection encryption
