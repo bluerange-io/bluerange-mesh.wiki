@@ -23,7 +23,9 @@ Any Class can implement the TerminalListener Interface and register itself with 
 - **debug [tagname]**: Toggle filtering of the given tag
 - **debugtags**: Display all current debug tags
 - **send [r | u | b] [#]**: Send an even number of messages reliable / unreliable or both to all nodes in the mesh
-
+- **settime [unix timestamp]**: Sets the time for the current node
+- **sendtime**: Broadcasts the current time over the mesh
+- **gettime**: Displays the current time
 ## Control Commands
 There are a number of commands that are intended to be used with a control application. They will always return answers as JSON strings.
 
