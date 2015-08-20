@@ -3,6 +3,7 @@
 * [[Quick Start]]
 * [[Usage]]
 * [[Features]]
+* [[Modules]]
 * [[The FruityMesh Algorithm]]
 * [[Battery Consumption]]
 * [[Developers]]
