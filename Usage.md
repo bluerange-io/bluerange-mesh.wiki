@@ -26,8 +26,12 @@ Any Class can implement the TerminalListener Interface and register itself with 
 - **settime [unix timestamp]**: Sets the time for the current node
 - **sendtime**: Broadcasts the current time over the mesh
 - **gettime**: Displays the current time
+
+
 ## Control Commands
 There are a number of commands that are intended to be used with a control application. They will always return answers as JSON strings.
+
+FruityMesh is structured in Modules. A detailed listing of all available modules and their functionality can be found on the **[[Modules]]** page.
 
 ##### uart_module_trigger_action
 Sends the specified nodeID a message to trigger a command in one of its modules.
