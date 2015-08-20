@@ -1,7 +1,7 @@
 FruityMesh consists of a number of different Modules, some of them deliver core functionality and some of them can be individually programmed by any developer for a specific use-case. This page provides an overview over the existing modules and their functionality.
 
 
-### Advertising Module
+## Advertising Module
 #### Purpose
 This module should allow the user to configure a number of advertising message over the mesh that are sent periodically. This allows us to send iBeacon messages, EddyStone messages and other custom advertising messages.
 
@@ -23,7 +23,7 @@ uart_module_set_config 45 adv 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02
 This configuration message is built according to the `AdvertisingModuleConfiguration` that is specified in `AdvertisingModule.h`.
 
 
-### ScanningModule
+## ScanningModule
 #### Purpose
 The Scanning module should be configurable with a number of filters that allow it to scan for advertising messages from other devices. These could be Smartphones or other BLE devices. Once such a message is scanned, it is processed and reported according to the filter rules which could be: Count the total number of scanned messages, report any found message, ...
 
