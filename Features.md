@@ -1,12 +1,12 @@
 ## Features
-- Automeshing with the FruityMesh algorithm
+- Automeshing with [[the FruityMesh algorithm]]
 - UART Terminal to execute commands with a list of arguments (see [[Usage]])
-- Debug Logger with support for filtering log tags
+- Debug Logger with support for filtering log tags (see [[Usage]])
 - Buffered Packets, either reliable or unreliable (WRITE_CMD, WRITE_REQ)
-- Modular structure with persistent module configurations
-- AdvertisingModule for custom broadcast messages
-- StatusReporterModule for monitoring the nodes
-- ScanReporterModule to filter incoming messages
+- Modular structure with persistent module configurations (see [[Modules]])
+- [[AdvertisingModule|Modules]] for custom broadcast messages
+- [[StatusReporterModule|Modules]] for monitoring the nodes
+- [[ScanReporterModule|Modules]] to filter incoming messages
 - Time Synchronisation over the mesh (see [[Usage]])
 
 ## Feature Roadmap
@@ -15,8 +15,6 @@
 - Implement DFU functionality over the mesh
 - Enhance the AdvertisingModule to allow different advertising messages that are rotated
 - Extend the StatusReporterModule to include more information
-- Implement message splitting
-- Implement timestamp synchronization
 - Implement configurable sleep times
 
 ## Battery Consumption
