@@ -28,7 +28,7 @@ Any Class can implement the TerminalListener Interface and register itself with 
 - **gettime**: Displays the current time
 
 
-## Control Commands
+## More Commands
 There are a number of commands that are intended to be used with a control application. They will always return answers as JSON strings.
 
 FruityMesh is structured in Modules. A detailed listing of all available modules and their functionality can be found on the **[[Modules]]** page.
