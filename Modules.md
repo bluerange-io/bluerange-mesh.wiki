@@ -1,6 +1,47 @@
 FruityMesh consists of a number of different Modules, some of them deliver core functionality and some of them can be individually programmed by any developer for a specific use-case. This page provides an overview over the existing modules and their functionality.
 
+## General
+All modules share a set of commands for loading and retrieving their configuration, for activating and deactivating them and for triggering actions. These are:
 
+#### uart_module_set_config / setconf
+Sends a new module configuration to any node. This configuration is sent as a hex string. The resulting binary configuration will be copied to the module-configuration-struct of the specified module.
+```C++
+//Load a new configuration on a node and save it, shorthand notation is: setconf
+uart_module_set_config[nodeID  | "this"] [module name] [hex-string]
+
+//Example: Tell all connected nodes to broadcast an iBeacon message with the Estimote UUID, the major of 1, minor of 2 and a calibrated RSSI of -48:
+uart_module_set_config 0 adv 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02:15:B9:40:7F:30:F5:F8:46:6E:AF:F9:25:55:6B:57:FE:6D:00:01:00:02:D0:00
+```
+#### uart_module_get_config / getconf
+Prints the configuration of a specific module
+```C++
+//Display the current module configuration, shorthand notation is: getconf
+uart_module_get_config [nodeID  | "this"] [module name]
+
+//Print the configuration from the current node's advertising module
+uart_module_get_config this adv
+```
+#### uart_module_set_active / setactive
+Activates or deactivates a specific module.
+```C++
+//Activate of deactivate a module, shorthand notation is: setactive
+uart_module_set_active [nodeID | "this"] [module name] [1 | 0]
+
+//Examples
+uart_module_set_active 0 scan 1 //activates the scan module
+setactive 0 adv 0 //deactivates the advertising module
+```
+#### uart_module_trigger_action / action
+Sends the specified nodeID a message to trigger a command in one of its modules.
+```C++
+//Trigger some module action, shorthand notation is: action
+uart_module_trigger_action [nodeID  | "this"] [module name] [command]
+
+//Examples
+uart_module_trigger_action 45 status led on //Switch on the LED for node 45
+uart_module_trigger_action 0 status led off //Switch off LEDs for all connected nodes
+action 0 status get_connections //Get connections from all nodes
+```
 ## Advertising Module
 #### Purpose
 This module should allow the user to configure a number of advertising message over the mesh that are sent periodically. This allows us to send iBeacon messages, EddyStone messages and other custom advertising messages.
