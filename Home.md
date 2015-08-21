@@ -7,7 +7,7 @@ Before you begin, you should have at least two boards with the nRF51 chipset and
 Next, have a look at the **[[Quick Start]]** page to get everything running. Afterwards, you could follow one of the **[[Tutorials]]**.
 
 ## What to expect
-Take some nRF51 devices, flash them with FruityMesh and expect them to connect to each other in an instant. Open the terminal and send them some commands over the mesh, trigger LEDs or watch some data going through. Power consumption is minimal with the right settings. But do not expect this implementation to be free of bugs in the current state.
+Take some nRF51 devices, flash them with FruityMesh and expect them to connect to each other in an instant. Open the terminal and send them some commands over the mesh, trigger LEDs or watch some data going through. Power consumption is minimal with the right settings. But do not expect this implementation to be free of bugs in the current state. For a list of some of the features, have a look at the **[[Features]]** page.
 
 ## Talk to us
 We're interested in contributions of every kind, otherwise we wouldn't be here on GitHub. If you have questions on how to help and bring the technology forward, do not hesitate to contact us. Make sure to read the [[Developers]] page to find out how to help.
