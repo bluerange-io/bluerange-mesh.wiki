@@ -1,6 +1,6 @@
 ## Quick start
-![eclipse-luna](https://cloud.githubusercontent.com/assets/5893428/9410883/1d6547fc-4823-11e5-9bbf-eea8ea144526.png)
-![cplusplus](https://cloud.githubusercontent.com/assets/5893428/9410884/1dc214be-4823-11e5-9a95-6ddcb070ecbf.png)
+![eclipse-luna](https://cloud.githubusercontent.com/assets/5893428/9410926/5f569c88-4823-11e5-92b9-40f4cb8e15ea.png)
+![cplusplus](https://cloud.githubusercontent.com/assets/5893428/9410969/8e6caff8-4823-11e5-8256-6c4f2fccf0fa.png)
 
 FruityMesh was built with Eclipse and GCC and is mainly written in C++, with some small C++11 bits. Setting up the development environment is a little tedious but worth the effort once it's done. If you have installation improvements, contact us and we'll update this guide accordingly.
 
