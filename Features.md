@@ -8,6 +8,7 @@
 - [[StatusReporterModule|Modules]] for monitoring the nodes
 - [[ScanReporterModule|Modules]] to filter incoming messages
 - Time Synchronisation over the mesh (see [[Usage]])
+- Encrypted mesh connections (experimental)
 
 ## Feature Roadmap
 - Implement mesh-wide encryption by leveraging BLE connection encryption
