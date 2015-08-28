@@ -26,6 +26,13 @@ In nRFgo Studio, select your development board, program the s130_nrf51_####_soft
 You're now ready to test FruityMesh. Continue [here](#get-started).
 
 # Setup Eclipse and compile FruityMesh yourself
+
+For a quick installation of the Build Environment, it is the best to use this repository that contains detailed installation instructions:
+
+https://github.com/mwaylabs/fruitymesh-devenv
+
+Until this build environment has been tested by some people, I leave the original installation instructions here for reference.
+
 ### Prerequisites
 - [Eclipse CDT](http://www.eclipse.org/downloads/packages/eclipse-ide-cc-developers/marsr)
 - [GCC ARM embedded](https://launchpad.net/gcc-arm-embedded)
