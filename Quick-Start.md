@@ -9,20 +9,35 @@ You have two possibilities:
 - If you want to compile it yourself you need to **[Setup Eclipse and compile FruityMesh yourself](#setup-eclipse-and-compile-fruitymesh-yourself)**. This will take you some more time until everything is ready to go.
 
 # Flashing the precompiled firmware
-#### 1. Download nRFgo Studio
-nRFgo Studio is a tool that lists all of your development devices and lets you flash a Bluetooth Low Energy software stack and an application. Get it here:
-> <https://www.nordicsemi.com/chi/node_176/2.4GHz-RF/nRFgo-Studio#Downloads>
 
-#### 2. Download the latest Release of the S130 SoftDevice
+#### 1. Download the latest Release of the S130 SoftDevice
 The SoftDevice enables the application to use Bluetooth Low Energy and is available from here (download the latest 1.0.0 version of the S130-SD):
 > <https://www.nordicsemi.com/eng/Products/Bluetooth-Smart-Bluetooth-low-energy/nRF51822#Downloads>
 
-#### 3. Flash the SoftDevice and the Application
+#### 2. Download
+##### Windows
+###### 1. Download nRFgo Studio
+nRFgo Studio is a tool that lists all of your development devices and lets you flash a Bluetooth Low Energy software stack and an application. Get it here:
+> <https://www.nordicsemi.com/chi/node_176/2.4GHz-RF/nRFgo-Studio#Downloads>
+
+###### 2. Flash the SoftDevice and the Application
 In nRFgo Studio, select your development board, program the s130_nrf51_####_softdevice.hex and afterwards program the latest version of the FruityMesh Application from the `fruitymesh/binary/` folder.
 
 ![nrfgostudio](https://cloud.githubusercontent.com/assets/5893428/9220719/d0517264-40e4-11e5-8af5-edac1dc5bd8a.png)
 
-#### 4. Get started
+##### OSX & Linux
+###### 1. Download JLink Commander
+You can flash the device using the JLink Commander utility that can be downloaded [here](https://www.segger.com/j-link-software.html).
+
+###### 2. Flash the SoftDevice and FruityMesh
+To flash the device, go to your terminal, change to the `fruitymesh/deploy` folder and execute the following commands:
+
+```C++
+jlinkexe deploy/upload_softdevice.jlink
+jlinkexe deploy/upload_fruitymesh.jlink
+```
+
+#### 3. Get started
 You're now ready to test FruityMesh. Continue [here](#get-started).
 
 # Setup Eclipse and compile FruityMesh yourself
