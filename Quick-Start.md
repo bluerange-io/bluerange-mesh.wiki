@@ -33,8 +33,8 @@ You can flash the device using the JLink Commander utility that can be downloade
 To flash the device, go to your terminal, change to the `fruitymesh/deploy` folder and execute the following commands:
 
 ```C++
-jlinkexe deploy/upload_softdevice.jlink
-jlinkexe deploy/upload_fruitymesh.jlink
+jlinkexe upload_softdevice.jlink
+jlinkexe upload_fruitymesh.jlink
 ```
 
 #### 3. Get started
