@@ -30,8 +30,8 @@ In nRFgo Studio, select your development board, program the s130_nrf51_####_soft
 You can flash the device using the JLink Commander utility that can be downloaded [here](https://www.segger.com/j-link-software.html).
 
 ###### 2. Flash the SoftDevice and FruityMesh
-To flash the device, go to your terminal, change to the `fruitymesh/deploy` folder and execute the following commands:
-
+Before you can flash the Softdevice and FruityMesh, you should adjust the paths to the downloaded softdevice and the 
+To flash the device, go to your terminal, change to the `fruitymesh/deploy` folder and adjust the paths in the `upload_softdevice` and `upload_fruitymesh` so that they reference the correct files. (The downloaded softdevice.hex and the binary in `fruitymesh/binary`). Afterwards execute the following commands:
 ```C++
 jlinkexe upload_softdevice.jlink
 jlinkexe upload_fruitymesh.jlink
@@ -54,13 +54,15 @@ Once you've compiled FruityMesh, you should flash it on a nRF51 DK or Dongle. Th
 
 
 # Get started
-1. Next, open a Terminal (I recommend [Putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)) and connect via UART with the following settings:
+1. Next, open a Terminal (I recommend [Putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) for Windows, the pre-installed screen on OSX) and connect via UART with the following settings:
   - **Connection Type:** Serial
   - **Speed:** 38400
   - **Data bits:** 8
   - **Stop Bits:** 1
   - **Parity:** None
   - **Flow control:** RTS/CTS (Hardware)
+
+> Note to OSX users: To find out which serial port to open, you can list all devices under /dev/cu.* and pick the one that says usbmodem.
 
 2. After you reset the devices, the Terminal should provide you with a prompt:
 ![Terminal](https://cloud.githubusercontent.com/assets/5893428/8719642/81fd728a-2bad-11e5-93d6-6143ee00075d.png)
