@@ -42,9 +42,13 @@ You're now ready to test FruityMesh. Continue [here](#get-started).
 
 # Setup Eclipse and compile FruityMesh yourself
 
-For a quick installation of the Build Environment, it is the best to use this repository that contains detailed installation instructions:
+For a quick installation of the Build Environment under Windows, it is the best to use this repository that contains detailed installation instructions:
 
 https://github.com/mwaylabs/fruitymesh-devenv
+
+Linux Users can have a look at this project that enables them to get a build environment in virtually no time:
+
+https://github.com/ihassin/fruity-ubuntu-vm
 
 Until this build environment has been tested by some people, I leave the original installation instructions here for reference: [[Old Development Environment Setup Instructions]]
 
