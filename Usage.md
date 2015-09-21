@@ -2,7 +2,7 @@
 When a node is plugged into power, it will first try to communicate via UART. If no communication is detected for some time, it will boot and blink its red LED which means that it is not connected to any mesh. When two nodes connect to each other, they do a handshake which is signaled by a green LED. Every connection is signaled as a short blink before a longer pause. Connections with finished handshake are blue. (This is only true for the nRF51 Dongle, LEDs on other boards may vary).
 
 ## Terminal Commands
-Any Class can implement the TerminalListener Interface and register itself with the Terminal. The Handler will be called as soon as the user enters a command. This is both used for user commands and for machine to machine communication. Commands are case insensitice. Some of the commands are:
+Any Class can implement the TerminalListener Interface and register itself with the Terminal. The Handler will be called as soon as the user enters a command. This is both used for user commands and for machine to machine communication. Commands are case insensitive. Some of the commands are:
 
 - **reset**: Reboot the system
 - **startterm**: Displays a prompt and echos back the user's input (default). Backspace is supported
