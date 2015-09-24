@@ -10,7 +10,7 @@ Every node is always part of a cluster with a unique **Cluster Id** which is gen
 
 Before a node can join a network, it must be assigned a **Node Id** and a **Network Id**. In case of an encrypted network, it must also possess the network encryption key that will be shared among all nodes in the network. The Node Ids do not have to follow a scheme but must be unique for that network. The Network Id allows different networks to coexist in the same physical space. These values are configured in the enrolment process. After booting, a node generates a new **Cluster Id** based on its Node Id and the total number of connection losses. Connection losses are saved in persistent memory in an integer that may wrap. The initial **Cluster Size** of a node must be set to 1. A value called **Connected Cluster Size** must be saved for each of the possible connections (1 outgoing, 3 incoming) and is initialized with 0. 7 depicts a node that is directly connected with two other nodes and gives an overview of the stored values.
 
-![algorithm-saved-node-values](https://cloud.githubusercontent.com/assets/5893428/8719549/d6c6ed6a-2bac-11e5-9116-da7fcabe8200.png)
+![nodest](https://cloud.githubusercontent.com/assets/5893428/10074798/593e5c7c-62d2-11e5-9375-6ef06e06f305.PNG)
 Figure: Example of the stored values in a node
 
 ## Discovery
