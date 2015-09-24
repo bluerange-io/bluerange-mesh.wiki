@@ -102,6 +102,7 @@ The algorithm provides self-healing capabilities. Once a node is removed (seen i
 Sometimes, a node cannot connect to a smaller cluster because the only reachable node is already connected by another master and has thus used up its incoming connection. We must then tell the node to disconnect its current connection. This can have some side effects that are explained with 7.
 
 ![slaveconnection](https://cloud.githubusercontent.com/assets/5893428/10074686/c5a6eaec-62d1-11e5-9174-59ea6ce508a9.PNG)
+
 Figure: Problematic connection situation
 
 When node A broadcasts its JOIN_ME packet, node B must disconnect from its current cluster. After node B has disconnected, it will start advertising and node A will try to connect to it. This will fail because node B is not able to physically reach node A because of its limited send range. This results in permanent disconnections and battery depletion and must therefore be solved.
