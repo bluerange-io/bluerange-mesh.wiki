@@ -106,6 +106,6 @@ When a new node is flashed, it might not have a node id assigned or it might hav
 The enrollment module can currently send an enrollment to a node with the following command:
 ```C++
 //Enroll node with id 45 to have a new nodeID of 1 and a network id of 2
-uart_module_trigger_action 45 enroll enroll 1 2
+uart_module_trigger_action 45 enroll nodeid 1 2
 ```
 The receiving node will parse the enrollment and save it to persistent storage.
