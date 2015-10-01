@@ -27,14 +27,26 @@ In nRFgo Studio, select your development board, program the s130_nrf51_####_soft
 
 ##### OSX & Linux
 ###### 1. Download JLink Commander
-You can flash the device using the JLink Commander utility that can be downloaded [here](https://www.segger.com/j-link-software.html).
+You can flash the device using the JLink Commander utility that you can download directly [here](https://www.segger.com/j-link-software.html) or using your system's package manager.
 
-###### 2. Flash the SoftDevice and FruityMesh
-Before you can flash the Softdevice and FruityMesh, you should adjust the paths to the downloaded softdevice and the 
-To flash the device, go to your terminal, change to the `fruitymesh/deploy` folder and adjust the paths in the `upload_softdevice` and `upload_fruitymesh` so that they reference the correct files. (The downloaded softdevice.hex and the binary in `fruitymesh/binary`). Afterwards execute the following commands:
-```C++
-jlinkexe upload_softdevice.jlink
-jlinkexe upload_fruitymesh.jlink
+###### 2. Fix the SoftDevice and FruityMesh Paths
+Before you can flash the Softdevice and FruityMesh, you should adjust following necessary path names in the fruitymesh deploy folder to your downloaded softdevice hex binary and the FruityMesh hex binary.
+
+Line 2 in `deploy/upload_softdevice.jlink` to:
+```bash
+loadbin "/path/to/unzipped/softdevice.hex" 0`
+```
+
+Line 4 in `deploy/upload_fruitymesh.jlink` to:
+```bash
+loadfile /path/to/your/cloned/fruitymesh/binary/FruityMesh_0.1.7_app_only.hex
+```
+
+###### 3. Flash the SoftDevice and FruityMesh to the Nordic Dongles
+Plug in the Nordic Dongles and execute the following commands from the fruitymesh home folder:
+```bash
+jlinkexe deploy/upload_softdevice.jlink
+jlinkexe deploy/upload_fruitymesh.jlink
 ```
 
 #### 3. Get started
