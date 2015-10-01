@@ -28,4 +28,4 @@ After everything is set up, you can open the project in Eclipse.
 
 Eclipse has some bugs concerning relative paths and appears to convert them to absolute paths from time to time, which is why you should probably replace them under C/C++ Build => Settings => [Both C and C++] => Includes => Include paths. You can find the list [here](Include Paths).
 
-The linker file is set to an absolute path, if anyone knows how to properly configure a relative path, he's welcome :-)
+The linker file is set to an absolute path, if anyone knows how to properly configure a relative path, they're welcome :-)
