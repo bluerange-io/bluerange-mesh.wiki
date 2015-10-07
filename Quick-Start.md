@@ -58,7 +58,7 @@ For a quick installation of the Build Environment under Windows, it is the best 
 
 https://github.com/mwaylabs/fruitymesh-devenv
 
-Linux Users can have a look at this project that enables them to get a build environment in virtually no time:
+Mac OS X users can have a look at this project that enables them to get a build environment in virtually no time:
 
 https://github.com/ihassin/fruity-ubuntu-vm
 
