@@ -34,7 +34,7 @@ Before you can flash the Softdevice and FruityMesh, you should adjust following 
 
 Line 2 in `deploy/upload_softdevice.jlink` to:
 ```bash
-loadbin "/path/to/unzipped/softdevice.hex" 0`
+loadbin "/path/to/unzipped/softdevice.hex" 0
 ```
 
 Line 4 in `deploy/upload_fruitymesh.jlink` to:
