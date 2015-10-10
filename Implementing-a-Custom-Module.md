@@ -27,6 +27,10 @@ Pay attention to the storage slot id. It must not overlap with that of other mod
 
 You should also include the new `<PingModule.h>`.
 
+Add the following line to the make file in order to include the Ping module
+```C++
+CPP_SOURCE_FILES += ./src/modules/PingModule.cpp
+```
 
 #### Step 3
 Now go ahead and try to compile the binary and flash it to a device. Connect via terminal and input **modules**. You should now see a list of modules and your new Ping module should be part of it
@@ -38,7 +42,7 @@ It does not do much yet, but we'll now start to add more functionality.
 #### Step 4
 Your PingModule does already overwrite a few of the methods in its base-class. One of these is the TerminalCommandHandler. We'll keep it simple for this tutorial and we'll only implement the ping command so that it can be triggered via a locally connected terminal. (It would also be possible to trigger a remote node to send a ping and communicate the result back to another node).
 
-In the TerminalCommandHandler, add the following lines:
+In the TerminalCommandHandler, add the following lines to the beginning of the function:
 ```C++
 if(commandName == "pingmod"){
 	//Get the id of the target node
