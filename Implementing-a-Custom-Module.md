@@ -21,11 +21,12 @@ Activate your module by instantiating it in the constructor of `fruitymesh/src/m
 
 My initialization for example looks like this:
 ```C++
-activeModules[5] = new PingModule(moduleID::PING_MODULE_ID, this, cm, "ping", 6);
+activeModules[6] = new PingModule(moduleID::PING_MODULE_ID, this, cm, "ping", 7);
 ```
 Pay attention to the storage slot id. It must not overlap with that of other modules or they will overwrite their persistent configurations.
 
 You should also include the new `<PingModule.h>`.
+
 
 #### Step 3
 Now go ahead and try to compile the binary and flash it to a device. Connect via terminal and input **modules**. You should now see a list of modules and your new Ping module should be part of it
