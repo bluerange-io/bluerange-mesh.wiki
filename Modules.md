@@ -3,44 +3,45 @@ FruityMesh consists of a number of different Modules, some of them deliver core 
 ## General
 All modules share a set of commands for loading and retrieving their configuration, for activating and deactivating them and for triggering actions. These are:
 
-#### uart_module_set_config / setconf
+#### set_config
 Sends a new module configuration to any node. This configuration is sent as a hex string. The resulting binary configuration will be copied to the module-configuration-struct of the specified module.
 ```C++
 //Load a new configuration on a node and save it, shorthand notation is: setconf
-uart_module_set_config[nodeID  | "this"] [module name] [hex-string]
+set_config [nodeID  | "this"] [module name] [hex-string]
 
 //Example: Tell all connected nodes to broadcast an iBeacon message with the Estimote UUID, the major of 1, minor of 2 and a calibrated RSSI of -48:
-uart_module_set_config 0 adv 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02:15:B9:40:7F:30:F5:F8:46:6E:AF:F9:25:55:6B:57:FE:6D:00:01:00:02:D0:00
+set_config 0 adv 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02:15:B9:40:7F:30:F5:F8:46:6E:AF:F9:25:55:6B:57:FE:6D:00:01:00:02:D0:00
 ```
-#### uart_module_get_config / getconf
+#### get_config
 Prints the configuration of a specific module
 ```C++
 //Display the current module configuration, shorthand notation is: getconf
-uart_module_get_config [nodeID  | "this"] [module name]
+get_config [nodeID  | "this"] [module name]
 
 //Print the configuration from the current node's advertising module
 uart_module_get_config this adv
 ```
-#### uart_module_set_active / setactive
+#### set_active
 Activates or deactivates a specific module.
 ```C++
 //Activate of deactivate a module, shorthand notation is: setactive
-uart_module_set_active [nodeID | "this"] [module name] [1 | 0]
+uset_active [nodeID | "this"] [module name] [1 | 0]
 
 //Examples
-uart_module_set_active 0 scan 1 //activates the scan module
-setactive 0 adv 0 //deactivates the advertising module
+set_active 0 scan 1 //activates the scan module
+set_active 0 adv 0 //deactivates the advertising module
 ```
-#### uart_module_trigger_action / action
+#### action
 Sends the specified nodeID a message to trigger a command in one of its modules.
 ```C++
 //Trigger some module action, shorthand notation is: action
-uart_module_trigger_action [nodeID  | "this"] [module name] [command]
+action [nodeID  | "this"] [module name] [command]
 
 //Examples
-uart_module_trigger_action 45 status led on //Switch on the LED for node 45
-uart_module_trigger_action 0 status led off //Switch off LEDs for all connected nodes
-action 0 status get_connections //Get connections from all nodes
+action 45 io led on //Switch on the LED for node 45
+action 0 io led off //Switch off LEDs for all connected nodes
+action 0 status get_device_info //Get connections from all nodes
+action 0 status get_status //Get connections from all nodes
 ```
 ## Advertising Module
 #### Purpose
@@ -59,7 +60,7 @@ Load a new configuration for **nodeID 45** with the following values:
  - **minor:** 1
  - **calibratedRSSI:** -48
 ```C++
-uart_module_set_config 45 adv 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02:15:B9:40:7F:30:F5:F8:46:6E:AF:F9:25:55:6B:57:FE:6D:00:2D:00:01:D0:00
+set_config 45 adv 0A:00:01:01:64:00:01:00:F1:02:01:06:1A:FF:4C:00:02:15:B9:40:7F:30:F5:F8:46:6E:AF:F9:25:55:6B:57:FE:6D:00:2D:00:01:D0:00
 ```
 This configuration message is built according to the `AdvertisingModuleConfiguration` that is specified in `AdvertisingModule.h`.
 
@@ -75,9 +76,9 @@ Currently, the ScanningModule is fairly limited and will only listen for a speci
 To activate the module on node ID 45, you can send the following command:
 ```C++
 //Activate scan module on node 45 (deactivate with 0 as last parameter)
-uart_module_set_active 45 scan 1
+set_active 45 scan 1
 ```
-It is also possible to set the reporting interval with the uart_module_set_config command.
+It is also possible to set the reporting interval with the set_config command.
 
 ## StatusReporterModule
 #### Purpose
@@ -87,15 +88,26 @@ This module should report the node's status according to a configured interval. 
 Some of the methods are:
 ```C++
 //Request the status from all nodes in the network
-uart_module_trigger_action 0 status get_status
-```
-```C++
-//Switch all leds in the network on (or off)
-uart_module_trigger_action 0 status led on
+action 0 status get_status
 ```
 ```C++
 //Retrieve the connections from all nodes in the network
-uart_module_trigger_action 0 status get_connections
+action 0 status get_connections
+```
+
+## IO Module
+#### Purpose
+Driving and configuring all GPIOs. E.g. toggling an LED, a motor or reading values from a sensor.
+
+#### Functionality
+The IO module is still in its beginnings and can only toggle individual pins to either a high or low signal.
+```C++
+//Configure Pins 21 and 22
+action 0 io 21 high 22 low
+```
+```C++
+//Switch all leds in the network on (or off)
+action 0 io led on
 ```
 
 ## Enrollment Module
@@ -106,6 +118,6 @@ When a new node is flashed, it might not have a node id assigned or it might hav
 The enrollment module can currently send an enrollment to a node with the following command:
 ```C++
 //Enroll node with id 45 to have a new nodeID of 1 and a network id of 2
-uart_module_trigger_action 45 enroll nodeid 1 2
+action 45 enroll nodeid 1 2
 ```
 The receiving node will parse the enrollment and save it to persistent storage.
