@@ -3,6 +3,13 @@ FruityMesh consists of a number of different Modules, some of them deliver core 
 ## General
 All modules share a set of commands for loading and retrieving their configuration, for activating and deactivating them and for triggering actions. These are:
 
+#### get_modules
+This command queries a number of nodes in the network for a list of their available modules.
+```C++
+//Queries node 45 for its modules
+get_modules 45
+```
+
 #### set_config
 Sends a new module configuration to any node. This configuration is sent as a hex string. The resulting binary configuration will be copied to the module-configuration-struct of the specified module.
 ```C++
@@ -19,7 +26,7 @@ Prints the configuration of a specific module
 get_config [nodeID  | "this"] [module name]
 
 //Print the configuration from the current node's advertising module
-uart_module_get_config this adv
+get_config this adv
 ```
 #### set_active
 Activates or deactivates a specific module.
@@ -87,12 +94,20 @@ This module should report the node's status according to a configured interval. 
 #### Functionality
 Some of the methods are:
 ```C++
+//Request the full device info from all nodes in the network
+action 0 status get_device_info
+```
+```C++
 //Request the status from all nodes in the network
 action 0 status get_status
 ```
 ```C++
 //Retrieve the connections from all nodes in the network
 action 0 status get_connections
+```
+```C++
+//Return nearby nodes from the JOIN_ME buffer
+action 0 status get_nearby
 ```
 
 ## IO Module
@@ -117,7 +132,21 @@ When a new node is flashed, it might not have a node id assigned or it might hav
 #### Functionality
 The enrollment module can currently send an enrollment to a node with the following command:
 ```C++
+//Enroll a node identified by its serial as nodeid 45 in network 1
+action 0 enroll serial BBSS8 45 1
+```
+```C++
 //Enroll node with id 45 to have a new nodeID of 1 and a network id of 2
 action 45 enroll nodeid 1 2
 ```
 The receiving node will parse the enrollment and save it to persistent storage.
+
+## Debug Module
+#### Purpose
+The Debug module should contain methods for debugging the network and for triggering Debug-specific tasks.
+
+#### Functionality
+```C++
+//Receiving nodes will reset within a few seconds
+action 0 debug reset
+```
