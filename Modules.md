@@ -1,4 +1,4 @@
-FruityMesh consists of a number of different Modules, some of them deliver core functionality and some of them can be individually programmed by any developer for a specific use-case. This page provides an overview over the existing modules and their functionality.
+FruityMesh consists of a number of different Modules, some of them deliver core functionality and some of them can be individually programmed by any developer for a specific use-case. This page provides an overview over the existing modules and their functionality. Some of the commands can be prefixed with an optional requestHandle that is then acknowledged once the command has finished.
 
 ## General
 All modules share a set of commands for loading and retrieving their configuration, for activating and deactivating them and for triggering actions. These are:
