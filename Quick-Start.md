@@ -58,11 +58,10 @@ For a quick installation of the Build Environment under Windows, it is the best 
 
 https://github.com/mwaylabs/fruitymesh-devenv
 
-Mac OS X users can have a look at this project that enables them to get a build environment in virtually no time:
+Mac OS X users have multiple options. Running the build environment in a virtual machine, or using an ansible script to install the development environment locally. Have a look at these two projects:
 
-https://github.com/ihassin/fruity-ubuntu-vm
-
-Until this build environment has been tested by some people, I leave the original installation instructions here for reference: [[Old Development Environment Setup Instructions]]
+Devsetup in a virtual machine: https://github.com/ihassin/fruity-ubuntu-vm
+Local OSX Dev. Setup: https://github.com/ihassin/fruitymesh-mac-osx
 
 With the release of the nRF51 8.x SDK, Nordic [introduced GCC compatibility and included linker files](https://devzone.nordicsemi.com/tutorials/7/development-with-gcc-and-eclipse/), these have not yet been tested. Compiling FruityMesh with Keil should also be possible. If anyone has a good tutorial for setting up these environments, he's welcome to share.
 
