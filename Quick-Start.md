@@ -54,19 +54,24 @@ You're now ready to test FruityMesh. Continue [here](#get-started).
 
 # Setup Eclipse and compile FruityMesh yourself
 
+### Windows
 For a quick installation of the Build Environment under Windows, it is the best to use this repository that contains detailed installation instructions:
 
 https://github.com/mwaylabs/fruitymesh-devenv
 
+Once you've compiled FruityMesh, you should flash it on a nRF51 DK or Dongle. There is a deploy script (windows batch) in `fruitymesh/deploy/` that can be used to flash multiple devices in parallel by using the nrfjprog utility. It expects a parameter (Debug or Release) that determines which version is flashed.
+
+### OSX / Linux
 Mac OS X users have multiple options. Running the build environment in a virtual machine, or using an ansible script to install the development environment locally. Have a look at these two projects:
 
 Devsetup in a virtual machine: https://github.com/ihassin/fruity-ubuntu-vm
 
 Local OSX Dev. Setup: https://github.com/ihassin/fruitymesh-mac-osx
 
+### More
 With the release of the nRF51 8.x SDK, Nordic [introduced GCC compatibility and included linker files](https://devzone.nordicsemi.com/tutorials/7/development-with-gcc-and-eclipse/), these have not yet been tested. Compiling FruityMesh with Keil should also be possible. If anyone has a good tutorial for setting up these environments, he's welcome to share.
 
-Once you've compiled FruityMesh, you should flash it on a nRF51 DK or Dongle. There is a deploy script (windows batch) in `fruitymesh/deploy/` that can be used to flash multiple devices in parallel by using the nrfjprog utility. It expects a parameter (Debug or Release) that determines which version is flashed.
+
 
 
 # Get started
