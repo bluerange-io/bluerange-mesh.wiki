@@ -118,7 +118,7 @@ Driving and configuring all GPIOs. E.g. toggling an LED, a motor or reading valu
 The IO module is still in its beginnings and can only toggle individual pins to either a high or low signal.
 ```C++
 //Configure Pins 21 and 22
-action 0 io 21 high 22 low
+action 0 io pinset 21 high 22 low
 ```
 ```C++
 //Switch all leds in the network on (or off)
