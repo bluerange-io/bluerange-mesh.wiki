@@ -38,6 +38,14 @@ uset_active [nodeID | "this"] [module name] [1 | 0]
 set_active 0 scan 1 //activates the scan module
 set_active 0 adv 0 //deactivates the advertising module
 ```
+
+#### get_plugged_in
+Will only be answered by the node that is connected to the terminal. Returns its nodeId and serial
+```C++
+get_plugged_in
+```
+
+
 #### action
 Sends the specified nodeID a message to trigger a command in one of its modules.
 ```C++
