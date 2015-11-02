@@ -8,16 +8,16 @@ Every node is always part of a cluster with a unique **Cluster Id** which is gen
 
 ## Node Initialisation
 
-Before a node can join a network, it must be assigned a **Node Id** and a **Network Id**. In case of an encrypted network, it must also possess the network encryption key that will be shared among all nodes in the network. The Node Ids do not have to follow a scheme but must be unique for that network. The Network Id allows different networks to coexist in the same physical space. These values are configured in the enrolment process. After booting, a node generates a new **Cluster Id** based on its Node Id and the total number of connection losses. Connection losses are saved in persistent memory in an integer that may wrap. The initial **Cluster Size** of a node must be set to 1. A value called **Connected Cluster Size** must be saved for each of the possible connections (1 outgoing, 3 incoming) and is initialized with 0. 7 depicts a node that is directly connected with two other nodes and gives an overview of the stored values.
+Before a node can join a network, it must be assigned a **Node Id** and a **Network Id**. In case of an encrypted network, it must also possess the network encryption key that will be shared among all nodes in the network. The Node Ids do not have to follow a scheme but must be unique for that network. The Network Id allows different networks to coexist in the same physical space. These values are configured in the enrolment process. After booting, a node generates a new **Cluster Id** based on its Node Id and the total number of connection losses.  The initial **Cluster Size** of a node must be set to 1. A value called **Connected Cluster Size** must be saved for each of the possible connections (1 outgoing, 3 incoming) and is initialized with 0. 7 depicts a node that is directly connected with two other nodes and gives an overview of the stored values.
 
 ![nodest](https://cloud.githubusercontent.com/assets/5893428/10074798/593e5c7c-62d2-11e5-9375-6ef06e06f305.PNG)
 Figure: Example of the stored values in a node
 
 ## Discovery
 
-During the discovery phase, a node will constantly broadcast its Node Id, Cluster Id and its Cluster Size in an advertising packet. This packet has been called the **JOIN_ME** packet and can also include further attributes that other nodes use to calculate the **Cluster Score**. The current implementation of the simulation and the prototype broadcast the Cluster Size and the number of free incoming and outgoing connections (freeIn, freeOut). The advertising packet must be connectable if the incoming connection is still free, otherwise it is non-connectable.
+During the discovery phase, a node will constantly broadcast its Node Id, Cluster Id and its Cluster Size in an advertising packet. This packet has been called the **JOIN_ME** packet and can also include further attributes that other nodes use to calculate the **Cluster Score**.  The advertising packet must be connectable if the incoming connection is still free, otherwise it is non-connectable.
 
-Between sending these advertising packets, a node must scan on all advertising channels for packets of surrounding nodes. These are collected in a buffer and only the most recent packet from any node is saved with a timestamp of the reception time.
+Between sending these advertising packets, a node must scan on all advertising channels for packets of surrounding nodes. These are collected in a buffer and only the most recent packet from a node is saved with a timestamp of the reception time.
 
 ## Route Setup
 
@@ -25,9 +25,9 @@ After a predefined amount of seconds, a node calculates its best connection part
 
 Before the handshake is finished, the newly connected node cannot participate in the network and must not send any packets except those belonging to the handshake. Both nodes start the handshake by sending a **CLUSTER_WELCOME** packet which includes the latest information about their Cluster Size and Cluster Id because the available information might already be outdated. This can result in a few different cases:
 
-If they already belong to the same cluster, they must disconnect because they are already linked through other nodes. This is done to ensure that there is not more than one link between nodes of the same cluster.
+a) If they already belong to the same cluster, they must disconnect because they are already linked through other nodes. This is done to ensure that there is not more than one link between nodes of the same cluster.
 
-If they have different Cluster Ids, one of the nodes will have a smaller Cluster Size. This node must then disconnect all other connections and must join the bigger cluster. It saves its new Cluster Id and the Cluster Size which it increments by one. Afterwards, it sends a **CLUSTER_ACK** packet to its connection partner that confirms its entrance to the cluster. This marks the end of the handshake. After the partner has received this packet it will increment the Cluster Size and it will send a **CLUSTER_UPDATE** message to other nodes that informs them of the size change. The packet contains either a size increment or decrement and not the absolute size of the cluster. Sending the absolute value would not work because there is no guarantee that all nodes hold the same Cluster Size at one time.
+b) If they have different Cluster Ids, one of the nodes will have a smaller Cluster Size (In case they are equal, the value of the nodeId decides). This node must then disconnect all other connections and must join the bigger cluster. It saves its new Cluster Id and the Cluster Size which it increments by one. Afterwards, it sends a **CLUSTER_ACK** packet to its connection partner that confirms its entrance to the cluster. This marks the end of the handshake. After the partner has received this packet it will increment the Cluster Size and it will send a **CLUSTER_UPDATE** message to other nodes that informs them of the size change. The packet contains either a size increment or decrement and not the absolute size of the cluster. Sending the absolute value would not work because there is no guarantee that all nodes hold the same Cluster Size at one time.
 
 Cluster Size decrements will be sent as soon as a node encounters a disconnection for any reason. Because it knows the number of nodes that were connected through this connection, it can send the appropriate decrement message. This even works in a situation where the other node fails to respond and a timeout is generated.
 
@@ -51,7 +51,7 @@ Routing in the spanning tree of the network has not been a major focus because o
 
 One can also use a simpler implementation where each connection is only denoted with a Boolean that specifies whether any sink is reachable through this link or not.
 
-**Node to Node messages** are the most complex scenario because a node may not be able to hold a full routing table with its limited memory resources. In this case, distributed routing tables, data centric routing (Ammari 2013, p. 215) or other techniques must be considered for optimization. Otherwise, messages will need to be broadcasted.
+**Node to Node messages** are the most complex scenario because a node may not be able to hold a full routing table with its limited memory resources. In this case, distributed routing tables, data centric routing or other techniques must be considered for optimization. Otherwise, messages will need to be broadcasted.
 
 **Sink to Node messages** are similar to the previous category. In many scenarios, a sink will be connected to another network or to a device with more resources in terms of processing power and memory. This device can hold a number of network quality measurements and an inventory of connected nodes. If each node provides its connection partners it is then possible to build a full routing tree and use this information for more intelligent routing e.g. by adding routing information to a packet.
 
@@ -99,7 +99,7 @@ The algorithm provides self-healing capabilities. Once a node is removed (seen i
 
 ### Slave Connection Procedure
 
-Sometimes, a node cannot connect to a smaller cluster because the only reachable node is already connected by another master and has thus used up its incoming connection. We must then tell the node to disconnect its current connection. This can have some side effects that are explained with 7.
+Sometimes, a node cannot connect to a smaller cluster because the only reachable node is already connected by another master and has thus used up its incoming connection. We must then tell the node to disconnect its current connection. This can have some side effects.
 
 ![slaveconnection](https://cloud.githubusercontent.com/assets/5893428/10074686/c5a6eaec-62d1-11e5-9174-59ea6ce508a9.PNG)
 
@@ -122,9 +122,9 @@ Some of the most common data types are:
 
 The **nodeID** has a size of 2 bytes which allows for a theoretical limit of about 65,000 uniquely identifiable nodes per mesh network. This does also determine the maximum **clusterSize** with an identical length of 2 bytes.
 
-The **clusterID** uses 3 bytes because it must include a nodeID and a **Connection Loss Counter** , which has a size of 1 byte.
+The **clusterID** uses 4 bytes because it must include a nodeID and a **Connection Loss Counter**.
 
-The number of **freeIn** connections and **freeOut** connections has been given 1 byte to facilitate protocol development by not using bitmasks. But fewer bits are more appropriate for future implementations.
+The number of **freeIn** connections and **freeOut** are combined into one byte by using a bitmask.
 
 ### Advertising Packets
 
@@ -133,26 +133,26 @@ Advertising packets make use of the Manufacturer Specific Data AD Type to broadc
 ![advpacket](https://cloud.githubusercontent.com/assets/5893428/10074687/c5a8d5aa-62d1-11e5-94c6-3c5b3ad56e5f.PNG)
 Figure: Structure of a JOIN_ME packet 
 
-The 2 byte **Company Identifier** that is part of the Manufacturer Specific Data header has been set to a reserved value (0x024D) as long as no official company registration has taken place. A company identifier should be registered with the Bluetooth SIG.
+The 2 byte **Company Identifier** that is part of the Manufacturer Specific Data header has been set to 0x024D which is the registered company identifier of the M-Way Solutions GmbH.
 
 A **Mesh Identifier** has been selected with a length of two bytes that shall be used to check if the packet is intended for FruityMesh (0xF0). This allows for multiple protocols with the same Company Identifier.
 
 The **Network Identifier** allows to have multiple networks in the same physical space and prevents mix-up of discovery packets.
 
-The last value that belongs to the custom advertising message header is the **Message Type** , which allows to send a total of 256 different messages of which only 4 are currently defined. One of these messages is the JOIN_ME packet that is explained here as an example.
+The last value that belongs to the custom advertising message header is the **Message Type**, which allows to send a total of 256 different messages of which only 4 are currently defined. One of these messages is the JOIN_ME packet that is explained here as an example.
 
 The JOIN_ME packet contains all the information that a receiver must know to decide whether it wants to connect to this node or not. This includes the Node Id, Cluster Id, Cluster Size and the number of free connections. Further research must show if additional data should be integrated in this packet.
 
-The **Write Handle** is discussed later in section 8.3.3.1 whereas the usage of the ACK field for slave connections has already been explained in section 7.3.5.
+The **Write Handle** is used to transmit a GATT handle that the mesh implementation uses for communication between two connected nodes. In order to skip the Service and Attribute Discovery, this is sent in the JOIN_ME packet.
 
 ### Connection Packets
 
-Connection packets do always include the Message Type, Node Id of the sender, and that of the receiver. It would be possible to omit the sender and receiver ids when transferring multiple packets with unchanged values. This would decrease the overhead by 20% but has not been done in this implementation to keep it simple.
+Connection packets do always include the Message Type, Node Id of the sender, and that of the receiver. Larger packets are automatically split by the implementation and transmitted in subsequent packets.
 
 ![connpacket](https://cloud.githubusercontent.com/assets/5893428/10074689/c5aa3e2c-62d1-11e5-859c-c751863ace3b.PNG)
 Figure: CLUSTER_WELCOME packet structure
 
-The shown CLUSTER_WELCOME packet in 2 is one of the packets that can be sent through connections, and it is the first one that is sent during the handshake once a connection has been build up.
+The shown CLUSTER_WELCOME packet is one of the packets that can be sent through connections, and it is the first one that is sent during the handshake once a connection has been build up.
 
 ### Event Handling
 
@@ -162,12 +162,12 @@ Because cluster size changes are communicated through increase or decrease messa
 
 ### Node States
 
-The algorithm uses a state machine to manage its tasks, which is represented in a simplified form in 3.
+The algorithm uses a state machine to manage its tasks, which is represented in a simplified form here:
 
 ![states](https://cloud.githubusercontent.com/assets/5893428/10074688/c5a9459e-62d1-11e5-9276-7eaaa6d4d1db.PNG)
 Figure: Simplified FruityMesh state flowchart
 
-After a node is initialized, it enters the DISCOVERY_HIGH state in which it tries to connect to other clusters as soon as possible. After a timeout of 5 seconds, it changes to the DECISION state where it decides whether it wants to connect to another cluster. If no other cluster was found, it sleeps for a few seconds in the BACK_OFF state to conserve energy. After several loops without finding another cluster, it will use the DISCOVERY_LOW state instead of DISCOVERY_HIGH. This allows the node to save more energy by scanning and advertising less and is important when a node is switched on in places without other nodes or if the network has been fully discovered. The node will change to the DISCOVERY_HIGH state again as soon as it receives a packet from a different cluster.
+After a node is initialized, it enters the DISCOVERY_HIGH state in which it tries to connect to other clusters as soon as possible. After a timeout of a few seconds, it changes to the DECISION state where it decides whether it wants to connect to another cluster. If no other cluster was found, it sleeps for a few seconds in the BACK_OFF state to conserve energy. After several loops without finding another cluster, it will use the DISCOVERY_LOW state instead of DISCOVERY_HIGH. This allows the node to save more energy by scanning and advertising less and is important when a node is switched on in places without other nodes or if the network has been fully discovered. The node will change to the DISCOVERY_HIGH state again as soon as it receives a packet from a different cluster.
 
 When a smaller cluster has been found, the node attempts to connect to it (CONNECTING) which is followed by a handshake procedure (HANDSHAKE).
 
@@ -181,7 +181,7 @@ In these states, a node alternates advertising and scanning for JOIN_ME packets.
 
 #### DECISION State
 
-The buffered packets are evaluated with the cluster score function in order to determine the best connection partner. At first, the node tries to find a connection partner that can accept an incoming connection. It will try to connect if one is found. If there are no good candidates available, it tries to invoke the Slave Connection Procedure that has been explained in section 7.3.5. If there is a packet in the buffer that contains its Node Id in the ACK field, it must disconnect its connections and change to the DISCOVERY_HIGH state again.
+The buffered packets are evaluated with the cluster score function in order to determine the best connection partner. At first, the node tries to find a connection partner that can accept an incoming connection. It will try to connect if one is found. If there are no good candidates available, it tries to invoke the Slave Connection Procedure that has been explained previously. If there is a packet in the buffer that contains its Node Id in the ACK field, it must disconnect its connections and change to the DISCOVERY_HIGH state again.
 
 #### BACK_OFF State
 
@@ -189,7 +189,7 @@ The BACK_OFF state helps to reduce energy consumption. It has a random timeout t
 
 ### Connections
 
-While the ATT protocol is not the best fit for managing data streams it can be made to work in such a way. This has been done by implementing a mesh Service with a single Characteristic that is used to transfer data. Both connected devices are allowed to send Write Commands which trigger an event handler on the receiving side. This enables a bidirectional connection. Write Requests have not been implemented but are required in the future to enable a reliable communication channel.
+While the ATT protocol is not the best fit for managing data streams it can be made to work in such a way. This has been done by implementing a mesh Service with a single Characteristic that is used to transfer data. Both connected devices are allowed to send Write Commands/Requests which trigger an event handler on the receiving side. This enables a bidirectional connection. 
 
 Because every device knows the Node Id of its connection partners, it is possible to implement a GATT bridge. This would allow us to exploit the strength of the GATT protocol and use all of its features over the mesh. With a GATT bridge, it is also possible to query existing BLE devices over the mesh that are not capable to work in a mesh. This is a key feature that should be implemented in a future version.
 
@@ -199,11 +199,11 @@ After discovering the handles, the mesh has to perform a handshake during which 
 
 #### Active Connection
 
-An active connection can receive data packets and relay them to other nodes. A message is relayed to all connections if the destination Node Id is set to 0, which signifies a broadcast packet. There are multiple types of possible messages. CLUSTER_INFO_UPDATE messages are used to transmit the latest cluster size and id. Raw data messages can be used to send different types of information while quality of service messages are used for reporting battery or connection states.
+An active connection can receive data packets and relay them to other nodes. A message is relayed to all connections if the destination Node Id is set to 0, which signifies a broadcast packet. There are multiple types of possible messages. CLUSTER_INFO_UPDATE messages are used to transmit the latest cluster size and id. Other important messages have their own type while must user-messages should be encapsulated within Module messages.
 
 ## Further Ideas
 
-By using **data aggregation** ,it is possible to combine multiple packets in one packet. This reduces the overhead of the protocol and can be used to save energy. Advanced algorithms for data compression and filtering can be used as well. But these can all be implemented on top of the protocol without altering its functionality.
+By using **data aggregation**, it is possible to combine multiple packets in one packet. This reduces the overhead of the protocol and can be used to save energy. Advanced algorithms for data compression and filtering can be used as well. But these can all be implemented on top of the protocol without altering its functionality.
 
 The Cluster Score function can be altered to take several aspects into account. For example broadcasting **the remaining battery resources in the JOIN_ME packet** will result in a network that is first built with devices with extended power supplies. After the core network has been built, it will be joined by the remaining devices with less battery capacity. These will have to manage a lower number of links and data packets. It is also preferable to **include the Received Signal Strength Indicator (RSSI)** in this packetin combination with a **dynamically configured TX** powerin order to achieve stable links that need less transmission power and have a higher robustness against interference.
 
