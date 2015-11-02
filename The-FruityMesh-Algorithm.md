@@ -31,4 +31,4 @@ Once a connection in the cluster breaks up, the smaller cluster distributes a ne
 After each connection loss, a node will increment its connection-loss-counter. This counter is used together with the nodeId to generate a clusterID, this is necessary because there might be cases where the founding node of a cluster can not join the cluster anymore if it generates the same clusterID again.
 
 ### More
-There are more aspects to the algorithm than described in this short summary. More information will be available.
+Anybody interested in a much more detailed explanation of the Algorithm is welcome to take a look at the [[Algorithm in Detail]] page.
