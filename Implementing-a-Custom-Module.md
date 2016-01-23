@@ -62,7 +62,7 @@ Next, flash it to your device again and watch if it reacts on your pingmod comma
 ![pingmod_1](https://cloud.githubusercontent.com/assets/5893428/9250078/982dae52-41ca-11e5-9a17-4112b9d210a6.PNG)
 
 #### Step 5
-Now that the module is reacting on our command, we want to send our ping packet. Because this is going to be a very simple message, we will use a predefined message format called `connPacketModuleAction`. This packet is intended to be used for triggering actions and for responding to these triggers. It has a special message header that contains the moduleId and an actionType. This will ensure that they do not interfere with mesh messages or messages from other modules.
+Now that the module is reacting on our command, we want to send our ping packet. Because this is going to be a very simple message, we will use a predefined message format called `connPacketModule`. This packet is intended to be used for triggering actions and for responding to these triggers. It has a special message header that contains the moduleId and an actionType. This will ensure that they do not interfere with mesh messages or messages from other modules.
 
 To keep our module messages organized, we'll add an enum that contains all of our messages in the `private:` section of our `PingModule.h` file:
 ```C++
@@ -78,8 +78,8 @@ if(commandName == "pingmod"){
 	logt("PINGMOD", "Trying to ping node %u", targetNodeId);
 
 	//Send ping packet to that node
-	connPacketModuleAction packet;
-	packet.header.messageType = MESSAGE_TYPE_MODULE_TRIGGER_ACTION;
+	connPacketModule packet;
+	packet.header.messageType = MESSAGE_TYPE_MODULE_TRIGGER;
 	packet.header.sender = node->persistentConfig.nodeId;
 	packet.header.receiver = targetNodeId;
 
@@ -88,12 +88,12 @@ if(commandName == "pingmod"){
 	packet.data[0] = 123;
 
 
-	cm->SendMessageToReceiver(NULL, (u8*)&packet, SIZEOF_CONN_PACKET_MODULE_ACTION + 1, true);
+	cm->SendMessageToReceiver(NULL, (u8*)&packet, SIZEOF_CONN_PACKET_MODULE + 1, true);
 
 	return true;
 }
 ```
-This code defines a new instance of the connPacketModuleAction struct and fills the packet header with the correct information. It is a trigger_action message that is generally meant for all messages that originate from a module which will trigger an action in the same module on another node. The action that should be triggered is written in the actionType field. Some more data '123' is transmitted for illustration purpose.
+This code defines a new instance of the connPacketModule struct and fills the packet header with the correct information. It is a trigger_action message that is generally meant for all messages that originate from a module which will trigger an action in the same module on another node. The action that should be triggered is written in the actionType field. Some more data '123' is transmitted for illustration purpose.
 The ConnectionManager (cm) will handle the transmission of this packet, it will copy the packet to its buffer and queue the packet transmission. It is important to pass the size of the packet. + 1 means that we have used one additional byte in the data segment. The last parameter is used to specify that this packet should be transmitted by using BLE-acknowledged packet transmission (WRITE_REQ).
 
 #### Step 6
@@ -105,8 +105,8 @@ void PingModule::ConnectionPacketReceivedEventHandler(connectionPacket* inPacket
 	Module::ConnectionPacketReceivedEventHandler(inPacket, connection, packetHeader, dataLength);
 
 	//Filter trigger_action messages
-	if(packetHeader->messageType == MESSAGE_TYPE_MODULE_TRIGGER_ACTION){
-		connPacketModuleAction* packet = (connPacketModuleAction*)packetHeader;
+	if(packetHeader->messageType == MESSAGE_TYPE_MODULE_TRIGGER){
+		connPacketModuleAction* packet = (connPacketModule*)packetHeader;
 
 		//Check if our module is meant and we should trigger an action
 		if(packet->moduleId == moduleId){
@@ -152,7 +152,7 @@ void PingModule::ConnectionPacketReceivedEventHandler(connectionPacket* inPacket
 
 	//Filter trigger_action messages
 	if(packetHeader->messageType == MESSAGE_TYPE_MODULE_TRIGGER_ACTION){
-		connPacketModuleAction* packet = (connPacketModuleAction*)packetHeader;
+		connPacketModule* packet = (connPacketModule*)packetHeader;
 
 		//Check if our module is meant and we should trigger an action
 		if(packet->moduleId == moduleId){
@@ -163,7 +163,7 @@ void PingModule::ConnectionPacketReceivedEventHandler(connectionPacket* inPacket
 				logt("PINGMOD", "Ping request received with data: %d", packet->data[0]);
 
 				//Send PING_RESPONSE
-				connPacketModuleAction outPacket;
+				connPacketModule outPacket;
 				outPacket.header.messageType = MESSAGE_TYPE_MODULE_ACTION_RESPONSE;
 				outPacket.header.sender = node->persistentConfig.nodeId;
 				outPacket.header.receiver = packetHeader->sender;
@@ -173,7 +173,7 @@ void PingModule::ConnectionPacketReceivedEventHandler(connectionPacket* inPacket
 				outPacket.data[0] = packet->data[0];
 				outPacket.data[1] = 111;
 	
-				cm->SendMessageToReceiver(NULL, (u8*)&outPacket, SIZEOF_CONN_PACKET_MODULE_ACTION + 2, true);
+				cm->SendMessageToReceiver(NULL, (u8*)&outPacket, SIZEOF_CONN_PACKET_MODULE + 2, true);
 
 			}
 		}
@@ -182,7 +182,7 @@ void PingModule::ConnectionPacketReceivedEventHandler(connectionPacket* inPacket
 		//Parse Module action_response messages
 	if(packetHeader->messageType == MESSAGE_TYPE_MODULE_ACTION_RESPONSE){
 
-		connPacketModuleAction* packet = (connPacketModuleAction*)packetHeader;
+		connPacketModule* packet = (connPacketModule*)packetHeader;
 
 		//Check if our module is meant and we should trigger an action
 		if(packet->moduleId == moduleId)
