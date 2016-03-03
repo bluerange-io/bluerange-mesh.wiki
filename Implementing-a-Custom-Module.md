@@ -33,7 +33,7 @@ CPP_SOURCE_FILES += ./src/modules/PingModule.cpp
 ```
 
 #### Step 3
-Now go ahead and try to compile the binary and flash it to a device. Connect via terminal and input **modules**. You should now see a list of modules and your new Ping module should be part of it
+Now go ahead and try to compile the binary and flash it to a device. Connect via terminal and input **get_modules this**. You should now see a list of modules and your new Ping module should be part of it
 
 ![terminal_modules](https://cloud.githubusercontent.com/assets/5893428/9249602/a74e7672-41c6-11e5-9529-74b3737b7b6d.PNG)
 
