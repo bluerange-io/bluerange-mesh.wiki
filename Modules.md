@@ -32,11 +32,11 @@ get_config this adv
 Activates or deactivates a specific module.
 ```C++
 //Activate of deactivate a module, shorthand notation is: setactive
-uset_active [nodeID | "this"] [module name] [1 | 0]
+set_active [nodeID | "this"] [module name] [on | off]
 
 //Examples
-set_active 0 scan 1 //activates the scan module
-set_active 0 adv 0 //deactivates the advertising module
+set_active 0 scan on //activates the scan module
+set_active 0 adv off //deactivates the advertising module
 ```
 
 #### get_plugged_in
