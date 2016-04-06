@@ -90,8 +90,8 @@ Currently, the ScanningModule is fairly limited and will only listen for a speci
 #### Usage
 To activate the module on node ID 45, you can send the following command:
 ```C++
-//Activate scan module on node 45 (deactivate with 0 as last parameter)
-set_active 45 scan 1
+//Activate scan module on node 45 (deactivate with off as last parameter)
+set_active 45 scan on
 ```
 It is also possible to set the reporting interval with the set_config command.
 
