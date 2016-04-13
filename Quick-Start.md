@@ -11,7 +11,7 @@ You have two possibilities:
 # Flashing the precompiled firmware
 
 #### 1. Download the latest Release of the S130 SoftDevice
-The SoftDevice enables the application to use Bluetooth Low Energy and is available from here (download the latest 1.0.0 version of the S130-SD):
+The SoftDevice enables the application to use Bluetooth Low Energy and is available from here (download the latest 2.0.0 version of the S130-SD):
 > <https://www.nordicsemi.com/eng/Products/Bluetooth-Smart-Bluetooth-low-energy/nRF51822#Downloads>
 
 #### 2. Download
