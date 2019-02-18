@@ -20,3 +20,5 @@ Do not hesitate to ask questions, submit issues and comment or chat with us:
 
 FruityMesh has been developed at the M-Way Solutions GmbH in Germany.
 Come visit us at: [http://www.mwaysolutions.com/](http://www.mwaysolutions.com/)
+
+If you want learn more about our commercial version of FruityMesh called "Bluerange" visit us here:  [http://www.bluerange.io/](http://www.bluerange.io/)
