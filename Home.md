@@ -1,3 +1,3 @@
 # Documentation
 
-You can find our documentiaton on link:https://mwaylabs.github.io/fruitymesh/fruitymesh/index.html#[GitHub Pages]
+You can find our documentiaton on (GitHub Pages)[https://mwaylabs.github.io/fruitymesh/fruitymesh/index.html]
