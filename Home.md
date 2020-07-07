@@ -1,3 +1,5 @@
 # Documentation
 
-You can find our documentation on [GitHub Pages](https://mwaylabs.github.io/fruitymesh/fruitymesh/index.html)
+You can find our latest documentation here:
+
+https://www.bluerange.io/docs/fruitymesh/index.html
